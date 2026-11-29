@@ -5,6 +5,7 @@ dockitems_remove:
   - "App Store"
   - Contacts
   - FaceTime
+  - Ghostty
   - Launchpad
   - Mail
   - Maps
@@ -31,18 +32,15 @@ dockitems_persist:
   - name: "Visual Studio Code"
     path: "/Applications/Visual Studio Code.app/"
     pos: 4
-  - name: "Ghostty"
-    path: "/Applications/Ghostty.app/"
-    pos: 5
   - name: "Rex"
     path: "/Applications/Rex.app/"
-    pos: 6
+    pos: 5
   - name: "Claude"
     path: "/Applications/Claude.app/"
-    pos: 7
+    pos: 6
   - name: "Capy"
     path: "/Applications/Capy.app/"
-    pos: 8
+    pos: 7
   - name: "Discord"
     path: "/Applications/Discord.app/"
-    pos: 9
+    pos: 8
