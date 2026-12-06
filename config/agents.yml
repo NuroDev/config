@@ -1,14 +1,15 @@
 ---
 # Shared AI agent configuration.
 #
-# Instruction docs & skills live in the dotfiles repo under
-# `.config/agents/`. This file holds the wiring that symlinks cannot
-# express: the registries each agent keeps behind a CLI, and the
+# Instruction docs and skills live in the dotfiles repo under
+# `.config/agents/`. This file holds the configuration that symlinks
+# cannot express: the registries each agent keeps behind a CLI, and the
 # settings keys Claude Code rewrites for itself.
 
 agents_shared_dir: "{{ dotfiles_repo_local_destination }}/.config/agents"
 
-# Skills symlinked into `claude_skills_dir`, one directory each.
+# tasks/agents.yml symlinks each skill into `claude_skills_dir` as its
+# own directory.
 agent_skills:
   - apple-design
   - break-ui
@@ -19,8 +20,9 @@ agent_skills:
 
 claude_skills_dir: ~/.claude/skills
 
-# Merged over whatever Claude Code has already written to
-# `~/.claude/settings.json`, so keys the app owns survive and these win.
+# tasks/agents.yml merges these keys over whatever Claude Code has
+# already written to `~/.claude/settings.json`. Keys that only the app
+# sets are kept, and these values win on a conflict.
 claude_settings:
   alwaysThinkingEnabled: true
   agentPushNotifEnabled: true
@@ -84,11 +86,11 @@ claude_settings:
     enabled: true
     mode: hold
 
-# Installed with `claude plugin install`, which can only resolve a
-# marketplace already registered on disk, so every marketplace these
-# reference must be declared in `extraKnownMarketplaces` above.
-# Enable/disable state comes from `claude_settings.enabledPlugins`,
-# not from installing.
+# tasks/agents.yml installs these with `claude plugin install`. That
+# command can only resolve a marketplace already registered on disk, so
+# `extraKnownMarketplaces` above must declare every marketplace these
+# plugins reference. Whether a plugin is enabled comes from
+# `claude_settings.enabledPlugins`, not from installing it.
 claude_plugins:
   - cloudflare@cloudflare
   - code-review@claude-plugins-official
@@ -101,12 +103,13 @@ claude_plugins:
   - swift-lsp@claude-plugins-official
   - typescript-lsp@claude-plugins-official
 
-# Uninstalled where still present, so a machine that had them ends up
-# like a fresh one. Dropping an entry from `claude_plugins` or
-# `extraKnownMarketplaces` is not enough: installs are never undone, and
-# the settings merge only adds keys. `claude plugin uninstall` also
-# clears the plugin's `enabledPlugins` key, and
-# `claude plugin marketplace remove` its `extraKnownMarketplaces` entry.
+# tasks/agents.yml uninstalls these where they are still present, so a
+# machine that had them ends up like a fresh one. Dropping an entry from
+# `claude_plugins` or `extraKnownMarketplaces` is not enough. Installs
+# are never undone, and the settings merge only adds keys.
+# `claude plugin uninstall` also clears the plugin's `enabledPlugins`
+# key, and `claude plugin marketplace remove` also clears the
+# marketplace's `extraKnownMarketplaces` entry.
 # Move an entry here when it leaves the lists above, for example:
 #
 #   claude_plugins_retired:
