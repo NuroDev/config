@@ -7,7 +7,14 @@ name: CI
 on:
   push:
     branches:
-      - main
+      - macos
+  pull_request:
+    branches:
+      - macos
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   lint:
@@ -15,15 +22,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python 3
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: 3.x
+          python-version: "3.15"
 
       - name: Install test dependencies
         run: pip3 install yamllint ansible ansible-lint
+
+      - name: Install Ansible requirements
+        run: ansible-galaxy install -r requirements.yml
 
       - name: Lint code
         run: |
