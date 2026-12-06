@@ -7,6 +7,9 @@ rules:
   comments:
     min-spaces-from-content: 1
   comments-indentation: false
+  line-length:
+    ignore: |
+      .github/workflows/
   octal-values:
     forbid-implicit-octal: true
     forbid-explicit-octal: true
