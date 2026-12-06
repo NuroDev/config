@@ -1,6 +1,7 @@
 ---
 - name: Check access to assets repository
-  ansible.builtin.command:
+  # The git module can't probe repository access without cloning.
+  ansible.builtin.command:  # noqa: command-instead-of-module
     cmd: git ls-remote https://github.com/nurodev/assets.git HEAD
   register: assets_accessible
   ignore_errors: true

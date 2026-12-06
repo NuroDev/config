@@ -3,7 +3,8 @@
   ansible.builtin.command:
     cmd: rustup toolchain list
   environment:
-    PATH: "{{ homebrew_prefix }}/opt/rustup/bin:{{ homebrew_prefix }}/bin:{{ ansible_facts['env']['PATH'] }}"
+    PATH: "{{ homebrew_prefix }}/opt/rustup/bin:{{ homebrew_prefix }}/bin:\
+      {{ ansible_facts['env']['PATH'] }}"
   register: rustup_toolchains
   changed_when: false
 
@@ -11,7 +12,8 @@
   ansible.builtin.command:
     cmd: rustup default stable
   environment:
-    PATH: "{{ homebrew_prefix }}/opt/rustup/bin:{{ homebrew_prefix }}/bin:{{ ansible_facts['env']['PATH'] }}"
+    PATH: "{{ homebrew_prefix }}/opt/rustup/bin:{{ homebrew_prefix }}/bin:\
+      {{ ansible_facts['env']['PATH'] }}"
   when: "'stable' not in rustup_toolchains.stdout"
 
 - name: Install Cargo crates
@@ -21,6 +23,7 @@
     state: "{{ item.state | default('present') }}"
     version: "{{ item.version | default(omit) }}"
   environment:
-    PATH: "{{ homebrew_prefix }}/opt/rustup/bin:{{ ansible_facts['env']['PATH'] }}"
+    PATH: "{{ homebrew_prefix }}/opt/rustup/bin:\
+      {{ ansible_facts['env']['PATH'] }}"
   loop: "{{ rust_crates }}"
   when: rust_crates is defined and rust_crates | length > 0
