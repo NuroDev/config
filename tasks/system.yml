@@ -20,7 +20,9 @@
   register: ssh_key
 
 - name: Read git signing email
-  ansible.builtin.command: git config --global user.email
+  # The git module can't read config values.
+  ansible.builtin.command:  # noqa: command-instead-of-module
+    cmd: git config --global user.email
   register: git_signing_email
   changed_when: false
 
