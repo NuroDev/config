@@ -1,6 +1,6 @@
 # Manual setup
 
-Some setup steps cannot be automated. Like Jeff Geerling's [`mac-dev-playbook/full-mac-setup.md`](https://github.com/geerlingguy/mac-dev-playbook/blob/master/full-mac-setup.md) guide, this guide covers every step I take to set up a new macOS device, both automated and manual.
+Some setup steps cannot be automated. Like Jeff Geerling's [`mac-dev-playbook/full-mac-setup.md`](https://github.com/geerlingguy/mac-dev-playbook/blob/master/full-mac-setup.md) guide, this guide covers the steps to do by hand after the playbook runs on a new macOS device.
 
 ## Password manager
 
