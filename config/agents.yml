@@ -20,19 +20,6 @@ agent_skills:
 
 claude_skills_dir: ~/.claude/skills
 
-# `make capy-skills` copies each mirror's skills into a Capy Drive
-# skills folder, which loads skills from `skills/<name>/SKILL.md`.
-# These copies are generated: change `ref` here, never the Drive files.
-# Each mirror records the skills it wrote in `<dest>/.<name>-mirror.json`
-# and deletes only those, so skills added to `dest` by hand stay.
-# Pin `ref` to a full commit SHA.
-capy_drive_skills:
-  - name: pstack
-    dest: ~/.capy/drive/user-ben-dixon/skills
-    repo: https://github.com/cursor/plugins.git
-    path: pstack/skills
-    ref: ab87fbc2134ca71833bfb23e44ac4cb398960053
-
 # tasks/agents.yml merges these keys over whatever Claude Code has
 # already written to `~/.claude/settings.json`. Keys that only the app
 # sets are kept, and these values win on a conflict.

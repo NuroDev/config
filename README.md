@@ -23,20 +23,6 @@ Claude Code rewrites its own `settings.json`, so `tasks/agents.yml` merges the d
 
 If a real directory or file sits where a skill link goes in `~/.claude/skills`, the run stops and names the path. Move it aside, then run the playbook again.
 
-### Capy Drive skills
-
-Capy loads my pstack skills from `~/.capy/drive/user-ben-dixon/skills`. That copy is generated from `pstack/skills` in [cursor/plugins](https://github.com/cursor/plugins), at the commit that `capy_drive_skills` in `config/agents.yml` pins. Never edit those skills in the Drive by hand, because the next run overwrites them. To update them, set `ref` to a newer commit and run:
-
-```zsh
-cd ~/config && make capy-skills
-```
-
-Neither `make` nor `make agents` runs this step. Every device shares one Drive, so a device with an older checkout would roll the skills back to its own `ref`.
-
-The run records the skills it writes in `.pstack-mirror.json` in the same folder, and it deletes only those. A skill I add to the folder by hand stays. If a hand-added skill has the same name as an upstream skill, the run stops and names it. On a device without Capy Drive, the run skips this step.
-
-On the first run, Capy Drive may hold a large deletion for confirmation before it syncs the change.
-
 ## Node.js
 
 Vite+ tracks the Node.js Current release through `vite_plus_nodejs_version: latest` in `config/npm.yml`. The playbook installs global tools with `vp install -g`. Vite+ manages npm and pnpm directly and replaces Corepack. The dotfiles shell setup loads the environment and completions that Vite+ generates.

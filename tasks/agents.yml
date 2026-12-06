@@ -150,19 +150,3 @@
         {{ claude_marketplaces_retired
         | intersect(claude_registered_marketplaces.stdout
         | from_json | map(attribute='name') | list) }}
-
-# Capy Drive is one copy shared by every device, so only an explicit
-# `--tags capy` run writes to it. See `capy_drive_skills`.
-- name: Mirror skills into Capy Drive
-  ansible.builtin.include_tasks:
-    file: capy-drive-skills.yml
-    apply:
-      tags:
-        - capy
-  loop: "{{ capy_drive_skills }}"
-  loop_control:
-    loop_var: mirror
-    label: "{{ mirror.name }}"
-  when: "'capy' in ansible_run_tags"
-  tags:
-    - capy
