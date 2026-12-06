@@ -23,6 +23,26 @@
         state: directory
         mode: '0755'
 
+    - name: Check the Claude Code skill paths
+      ansible.builtin.stat:
+        path: "{{ claude_skills_dir | expanduser }}/{{ item }}"
+      loop: "{{ agent_skills }}"
+      register: claude_skill_paths
+
+    - name: Fail when a real directory or file blocks a skill link
+      ansible.builtin.assert:
+        that: claude_skill_paths_blocked | length == 0
+        fail_msg: >-
+          A real directory or file sits where a skill link should go:
+          {{ claude_skill_paths_blocked | join(', ') }}. Move each one aside,
+          for example to the Trash, then run the playbook again.
+        quiet: true
+      vars:
+        claude_skill_paths_blocked: >-
+          {{ claude_skill_paths.results | map(attribute='stat')
+          | selectattr('exists') | rejectattr('islnk')
+          | map(attribute='path') | list }}
+
     - name: Link shared skills into Claude Code
       ansible.builtin.file:
         src: "{{ agents_shared_dir }}/skills/{{ item }}"
@@ -130,3 +150,19 @@
         {{ claude_marketplaces_retired
         | intersect(claude_registered_marketplaces.stdout
         | from_json | map(attribute='name') | list) }}
+
+# Capy Drive is one copy shared by every device, so only an explicit
+# `--tags capy` run writes to it. See `capy_drive_skills`.
+- name: Mirror skills into Capy Drive
+  ansible.builtin.include_tasks:
+    file: capy-drive-skills.yml
+    apply:
+      tags:
+        - capy
+  loop: "{{ capy_drive_skills }}"
+  loop_control:
+    loop_var: mirror
+    label: "{{ mirror.name }}"
+  when: "'capy' in ansible_run_tags"
+  tags:
+    - capy
