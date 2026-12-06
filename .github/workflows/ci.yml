@@ -1,5 +1,5 @@
 ---
-# This workflow is a fork of this CI workflow from @geerlingguy
+# Forked from the CI workflow in @geerlingguy's mac-dev-playbook:
 # https://github.com/geerlingguy/mac-dev-playbook/blob/master/.github/workflows/ci.yml
 
 name: CI
@@ -14,7 +14,7 @@ jobs:
     name: Lint
     runs-on: ubuntu-latest
     steps:
-      - name: Code Checkout
+      - name: Check out code
         uses: actions/checkout@v4
 
       - name: Set up Python 3

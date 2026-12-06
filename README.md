@@ -1,37 +1,37 @@
-# 🔧 Config
+# Config
 
-This repository contains all of the configuration files & scripts I use to tset up a brand new macOS device.
+This repository holds the configuration files and scripts I use to set up a new macOS device.
 
-The core of this project uses [Ansible](https://www.ansible.com/) to manage the configuration of my macOS devices via a single playbook & some community made tools to streamlin the process.
+The project uses [Ansible](https://www.ansible.com/) to configure my macOS devices with a single playbook and some community-made roles and collections.
 
-## 🧰 What I use
+## What I use
 
 - [Dia](https://www.diabrowser.com/) is my preferred browser
-- [Raycast](https://www.raycast.com/) is better than Spotlight
-- [Ghostty](https://ghostty.org/) as my terminal of choice
-- zsh + [oh-my-zsh](https://ohmyz.sh/) as my shell (+plugins)
+- [Raycast](https://www.raycast.com/) instead of Spotlight
+- [Ghostty](https://ghostty.org/) as my terminal
+- zsh with [oh-my-zsh](https://ohmyz.sh/) and its plugins as my shell
 - [Claude Code](https://claude.com/product/claude-code) for AI tooling
-- [Vite+](https://viteplus.dev/) via Homebrew for managing Node.js versions
+- [Vite+](https://viteplus.dev/) through Homebrew to manage Node.js versions
 - [Yaak](https://yaak.app/) makes API requests
 - [OrbStack](https://orbstack.dev/) runs my local containers
 
-## 🤖 AI tooling
+## AI tooling
 
-Claude Code's instruction doc & skills are tracked in the [dotfiles](https://github.com/nurodev/dotfiles) repo under `.config/agents/`. `config/agents.yml` declares the wiring that symlinks cannot express (Claude Code settings & plugins) and `tasks/agents.yml` applies it. Run it on its own with `make agents`.
+The [dotfiles](https://github.com/nurodev/dotfiles) repository tracks the Claude Code instruction doc and skills under `.config/agents/`. `config/agents.yml` declares the Claude Code settings and plugins that symlinks cannot express, and `tasks/agents.yml` applies them. Run `make agents` to apply them on their own.
 
-Claude Code rewrites its own `settings.json`, so the declared keys are merged over whatever is already there rather than replacing the file.
+Claude Code rewrites its own `settings.json`, so `tasks/agents.yml` merges the declared keys over the existing file instead of replacing it.
 
-## 🦄 Get Started
+## Get started
 
-Vite+ tracks Node.js Current via `vite_plus_nodejs_version: latest` in `config/npm.yml`. Global tools are installed with `vp install -g`; Vite+ manages npm and pnpm directly, replacing Corepack. The dotfiles shell setup loads Vite+'s generated environment and completions.
+Vite+ tracks the Node.js Current release through `vite_plus_nodejs_version: latest` in `config/npm.yml`. The playbook installs global tools with `vp install -g`. Vite+ manages npm and pnpm directly and replaces Corepack. The dotfiles shell setup loads the environment and completions that Vite+ generates.
 
-Before you can get started using this project, you will need to do a few things:
+Before you use this project, complete these steps:
 
 <details>
 
-<summary>Install XCode Command Line Tools</summary>
+<summary>Install Xcode Command Line Tools</summary>
 
-A requirement for any macOS device used for development is to have the XCode Command Line Tools installed. You can install them by running the following command:
+Every macOS device used for development needs the Xcode Command Line Tools. Install them with this command:
 
 ```zsh
 xcode-select --install
@@ -45,21 +45,21 @@ xcode-select --install
 
 <summary>Install Ansible</summary>
 
-This project uses [Ansible](https://www.ansible.com/) to manage the configuration of my macOS devices. The initial setup requires Ansible to be installed via pip. Once the first run of the playbook is complete & Homebrew is installed you can uninstall the pip version of Ansible.
+The first run of the playbook needs Ansible from pip. After the first run finishes and Homebrew is installed, you can uninstall the pip version of Ansible.
 
-Add Python 3 to your `$PATH` environment variable by running the following command:
+Add Python 3 to your `$PATH`:
 
 ```zsh
 export PATH="$HOME/Library/Python/3.9/bin:/opt/homebrew/bin:$PATH"
 ```
 
-Upgrade pip3 to the latest version by running the following command:
+Upgrade pip3 to the latest version:
 
 ```zsh
 sudo pip3 install --upgrade pip
 ```
 
-Then finally install Ansible by running the following command:
+Install Ansible:
 
 ```zsh
 pip3 install ansible
@@ -73,14 +73,14 @@ pip3 install ansible
 
 <summary>Clone the repository</summary>
 
-Once the above tools are installed, you can clone this repository by running the following command:
+With those tools installed, clone this repository:
 
 ```zsh
 git clone https://github.com/nurodev/config.git ~/config
 ```
 
-macOS ships with `git` pre-installed, so you should be able to run the above command without any issues.
-Otherwise you can download the repository as a `.zip` file from the GitHub website.
+macOS includes `git`, so this command should work without extra setup.
+If it does not, download the repository as a `.zip` file from GitHub.
 
 </details>
 
@@ -88,9 +88,9 @@ Otherwise you can download the repository as a `.zip` file from the GitHub websi
 
 <details>
 
-<summary>Install Ansible Collections</summary>
+<summary>Install Ansible collections</summary>
 
-There is a few Ansible community made tools & collections, namely `community.general`, that this project relies on to get up and running. As such we need to install them locally. This can be done by running the `install` task using `make`:
+This project depends on community-made Ansible collections and roles, such as `community.general`. Install them with the `install` target in the Makefile:
 
 ```zsh
 cd ~/config && make install
@@ -104,13 +104,13 @@ cd ~/config && make install
 
 <summary>Run the playbook</summary>
 
-With everything needed installed, you can now run the playbook to actually configure your macOS device. You can do this by running the following command:
+Run the playbook to configure the device:
 
 ```zsh
 cd ~/config && make
 ```
 
-After a several minutes you should have a fully configured setup.
+After several minutes, the playbook finishes and the device is configured.
 
 > [!NOTE]  
 > If some Homebrew commands fail, you might need to agree to Xcode's license or fix some other Homebrew issue. Run `brew doctor` to see if this is
@@ -123,16 +123,16 @@ After a several minutes you should have a fully configured setup.
 
 <summary>Manual steps</summary>
 
-Sadly not absolutely everything can be done with an Ansible playbook, so there are a few manual steps that need to be done once the playbook has finished running. For this I have created a dedicated [MANUAL_SETUP.md](./MANUAL_SETUP.md) file.
+The playbook cannot automate everything. [MANUAL_SETUP.md](./MANUAL_SETUP.md) lists the steps to do by hand after the playbook finishes.
 
 </details>
 
-### 🐧 Linux Support
+### Linux support
 
-I have not yet tried this setup on any Linux environment but if I did I am sure there would be several issues.
+I have not tried this setup on Linux, and I expect it would have several issues.
 
-That being said, at a later date I will begin work on a new `linux` branch of this repository that is designed to specifically for configuring any Linux distro of my choosing with a similar setup.
+Later, I will start a new `linux` branch of this repository, designed specifically to configure any Linux distro of my choosing with a similar setup.
 
-### ❤️ Credits
+### Credits
 
-Massive shoutout to [Jeff Geerling (@geerlingguy)](https://github.com/geerlingguy). His own repository to set up a new macOS device for development, [`mac-dev-playbook`](https://github.com/geerlingguy/mac-dev-playbook), was a massive help & source of great information on how to set up my own project with a similar structure but to meet my own requirements
+Thanks to [Jeff Geerling (@geerlingguy)](https://github.com/geerlingguy). His repository to set up a new macOS device for development, [`mac-dev-playbook`](https://github.com/geerlingguy/mac-dev-playbook), was a large help and a good source of information. I used it to give this project a similar structure, adapted to my own requirements.
