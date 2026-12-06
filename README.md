@@ -21,9 +21,11 @@ The [dotfiles](https://github.com/nurodev/dotfiles) repository tracks the Claude
 
 Claude Code rewrites its own `settings.json`, so `tasks/agents.yml` merges the declared keys over the existing file instead of replacing it.
 
-## Get started
+## Node.js
 
 Vite+ tracks the Node.js Current release through `vite_plus_nodejs_version: latest` in `config/npm.yml`. The playbook installs global tools with `vp install -g`. Vite+ manages npm and pnpm directly and replaces Corepack. The dotfiles shell setup loads the environment and completions that Vite+ generates.
+
+## Get started
 
 Before you use this project, complete these steps:
 
@@ -43,27 +45,37 @@ xcode-select --install
 
 <details>
 
+<summary>Install Homebrew</summary>
+
+Install [Homebrew](https://brew.sh/) with its install script:
+
+```zsh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+The script does not add Homebrew to the `$PATH` of the current shell. Add it with the command from the "Next steps" output of the script:
+
+```zsh
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+```
+
+New shells get Homebrew on their `$PATH` from the dotfiles shell setup after the playbook runs.
+
+</details>
+
+---
+
+<details>
+
 <summary>Install Ansible</summary>
 
-The first run of the playbook needs Ansible from pip. After the first run finishes and Homebrew is installed, you can uninstall the pip version of Ansible.
-
-Add Python 3 to your `$PATH`:
+Install Ansible with Homebrew:
 
 ```zsh
-export PATH="$HOME/Library/Python/3.9/bin:/opt/homebrew/bin:$PATH"
+brew install ansible
 ```
 
-Upgrade pip3 to the latest version:
-
-```zsh
-sudo pip3 install --upgrade pip
-```
-
-Install Ansible:
-
-```zsh
-pip3 install ansible
-```
+`config/homebrew.yml` lists `ansible`, so later playbook runs keep it installed.
 
 </details>
 
@@ -79,8 +91,7 @@ With those tools installed, clone this repository:
 git clone https://github.com/nurodev/config.git ~/config
 ```
 
-macOS includes `git`, so this command should work without extra setup.
-If it does not, download the repository as a `.zip` file from GitHub.
+The Xcode Command Line Tools include `git`.
 
 </details>
 
@@ -113,7 +124,7 @@ cd ~/config && make
 After several minutes, the playbook finishes and the device is configured.
 
 > [!NOTE]  
-> If some Homebrew commands fail, you might need to agree to Xcode's license or fix some other Homebrew issue. Run `brew doctor` to see if this is
+> If some Homebrew commands fail, you may need to agree to Xcode's license or fix another Homebrew issue. Run `brew doctor` to see if this is the case.
 
 </details>
 
@@ -129,9 +140,7 @@ The playbook cannot automate everything. [MANUAL_SETUP.md](./MANUAL_SETUP.md) li
 
 ### Linux support
 
-I have not tried this setup on Linux, and I expect it would have several issues.
-
-Later, I will start a new `linux` branch of this repository, designed specifically to configure any Linux distro of my choosing with a similar setup.
+This branch supports macOS only. The `omarchy` branch holds an old Arch Linux and Hyprland setup that I no longer maintain.
 
 ### Credits
 
