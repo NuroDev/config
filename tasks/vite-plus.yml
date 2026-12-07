@@ -104,3 +104,24 @@
       when: >-
         item.name in (vite_plus_installed_packages.stdout
         | from_json | map(attribute='name') | list)
+
+    - name: Install cf zsh completions
+      vars:
+        cf_zsh_completions: >-
+          {{ ansible_facts['env']['XDG_CONFIG_HOME']
+          | default(ansible_facts['env']['HOME'] ~ '/Library/Preferences', true)
+          }}/cloudflare/completions/cf.zsh
+      block:
+        - name: Check cf supports installing completions
+          ansible.builtin.command:
+            cmd: vp env exec cf complete --help
+            creates: "{{ cf_zsh_completions }}"
+          register: cf_complete_help
+          changed_when: false
+          check_mode: false
+
+        - name: Install cf zsh completions (needs cf 1.0.0-rc.7 or later)
+          ansible.builtin.command:
+            cmd: vp env exec cf complete zsh --install
+            creates: "{{ cf_zsh_completions }}"
+          when: "'--install' in cf_complete_help.stdout | default('')"
