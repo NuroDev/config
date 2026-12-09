@@ -16,6 +16,8 @@
     - role: geerlingguy.mac.homebrew
     - role: geerlingguy.dotfiles
       when: configure_dotfiles
+      environment:
+        GIT_CONFIG_GLOBAL: /dev/null
       tags:
         - dotfiles
     - role: geerlingguy.mac.mas
