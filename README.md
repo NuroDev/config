@@ -15,6 +15,10 @@ The project uses [Ansible](https://www.ansible.com/) to configure my macOS devic
 - [Yaak](https://yaak.app/) makes API requests
 - [OrbStack](https://orbstack.dev/) runs my local containers
 
+## Dotfiles
+
+The playbook clones the [dotfiles](https://github.com/nurodev/dotfiles) repository to `~/dotfiles` and links each file that `config/dotfiles.yml` lists into the home folder. Run `make dotfiles` to pull the latest dotfiles and refresh the links on their own. The pull stops with an error if `~/dotfiles` has uncommitted changes to tracked files or local commits that are not on `main`.
+
 ## AI tooling
 
 The [dotfiles](https://github.com/nurodev/dotfiles) repository tracks the Claude Code instruction doc and skills under `.config/agents/`. `config/agents.yml` declares the Claude Code settings and plugins that symlinks cannot express, and `tasks/agents.yml` applies them. Run `make agents` to apply them on their own.
