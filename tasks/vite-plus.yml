@@ -90,20 +90,58 @@
         item.name not in (vite_plus_installed_packages.stdout
         | from_json | map(attribute='name') | list)
 
-    - name: Update global packages via Vite+
-      ansible.builtin.command:
-        argv:
-          - vp
-          - update
-          - -g
-          - --reinstall-node-mismatch
-          - "{{ item.name }}@{{ item.version | default('latest') }}"
-      loop: "{{ vite_plus_global_packages | default([]) }}"
-      register: vite_plus_package_updates
-      changed_when: "'Updated ' in vite_plus_package_updates.stdout"
-      when: >-
-        item.name in (vite_plus_installed_packages.stdout
-        | from_json | map(attribute='name') | list)
+    - name: Update outdated global packages via Vite+
+      vars:
+        vite_plus_global_versions: >-
+          {{ [{'version': 'latest'}]
+          | product(vite_plus_global_packages | default([]))
+          | map('combine')
+          | items2dict(key_name='name', value_name='version') }}
+        vite_plus_installed_globals: >-
+          {{ vite_plus_installed_packages.stdout | from_json
+          | selectattr('name', 'in', vite_plus_global_versions) }}
+        vite_plus_installed_names: >-
+          {{ vite_plus_installed_globals | map(attribute='name') }}
+        vite_plus_node_mismatches: >-
+          {{ vite_plus_installed_globals
+          | rejectattr('platform.node', 'equalto',
+          (vite_plus_environments.results[0].stdout | from_json).node.version)
+          | map(attribute='name') }}
+        vite_plus_global_updates: >-
+          {{ vite_plus_installed_names
+          | select('in', (vite_plus_outdated_packages.stdout
+          | default('{}', true) | from_json)
+          | union(vite_plus_node_mismatches)) }}
+      block:
+        - name: Check global packages for updates via Vite+
+          ansible.builtin.command:
+            argv: >-
+              {{ ['vp', 'outdated', '-g', '--format', 'json']
+              + (vite_plus_installed_names
+              | zip(vite_plus_installed_names
+              | map('extract', vite_plus_global_versions))
+              | map('join', '@')) }}
+          register: vite_plus_outdated_packages
+          changed_when: false
+          check_mode: false
+          failed_when: >-
+            vite_plus_outdated_packages.rc not in [0, 1]
+            or 'skipping' in vite_plus_outdated_packages.stderr
+            or (vite_plus_outdated_packages.rc == 1
+            and not vite_plus_outdated_packages.stdout | from_json)
+          when: vite_plus_installed_names | length > 0
+
+        - name: Update outdated global packages via Vite+
+          ansible.builtin.command:
+            argv: >-
+              {{ ['vp', 'update', '-g', '--reinstall-node-mismatch']
+              + (vite_plus_global_updates
+              | zip(vite_plus_global_updates
+              | map('extract', vite_plus_global_versions))
+              | map('join', '@')) }}
+          register: vite_plus_package_updates
+          changed_when: "'Updated ' in vite_plus_package_updates.stdout"
+          when: vite_plus_global_updates | length > 0
 
     - name: Install cf zsh completions
       vars:
