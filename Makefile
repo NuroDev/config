@@ -1,4 +1,4 @@
-.PHONY: agents default dock install npm
+.PHONY: agents default dock dotfiles install npm
 
 default:
 	ansible-playbook playbook.yml --ask-become-pass
@@ -9,6 +9,9 @@ agents:
 dock:
 	ansible-playbook playbook.yml --tags dock
 	killall Dock
+
+dotfiles:
+	ansible-playbook playbook.yml --tags dotfiles
 
 install:
 	ansible-galaxy install -r requirements.yml
