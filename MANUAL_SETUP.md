@@ -64,6 +64,11 @@ Open [OrbStack](https://orbstack.com/) and sign in to your account.
 
 Open [Wireguard](https://www.wireguard.com/) and import any existing VPN tunnels.
 
+## Gander (Quick Look)
+
+- Open [Gander](https://ganderfinder.com/) once so macOS registers its Quick Look extension. If the playbook could not install it, select `Get` on its [App Store page](https://apps.apple.com/gb/app/gander-quick-look-preview/id6817038818) first.
+- In `System Settings > General > Login Items & Extensions > Quick Look`, check that Gander is turned on.
+
 ## Menu bar
 
 Reorder the menu bar items to match this order, from right to left:
