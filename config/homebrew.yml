@@ -99,10 +99,6 @@ homebrew_cask_apps:
   # - mountain-duck
   # - nucleo
   - orbstack
-  # - qlcolorcode
-  # - qlmarkdown
-  # - qlstephen
-  # - quicklook-json
   - raycast
   - rocket
   - spotify
@@ -111,3 +107,7 @@ homebrew_cask_apps:
   # - utm
   - visual-studio-code
   - yaak
+
+homebrew_cask_uninstalled_apps:
+  - qlimagesize
+  - qlmarkdown
