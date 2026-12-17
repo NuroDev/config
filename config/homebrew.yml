@@ -4,6 +4,8 @@ homebrew_taps:
   - hashicorp/tap
   - henrygd/beszel
   - oven-sh/bun
+  - name: tangled/tap
+    url: https://tangled.org/tangled.org/homebrew-tap
 
 homebrew_uninstalled_packages:
   - fnm
@@ -64,6 +66,7 @@ homebrew_installed_packages:
   - spaceship
   - ssh-copy-id
   - starship
+  - tangled/tap/tangled
   - terraform
   - tokei
   - trash
