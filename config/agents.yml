@@ -11,10 +11,10 @@ agents_shared_dir: "{{ dotfiles_repo_local_destination }}/.config/agents"
 # tasks/agents.yml symlinks each skill into `claude_skills_dir` as its
 # own directory.
 agent_skills:
+  - anatomy
   - apple-design
   - break-ui
   - emil-design-eng
-  - isometric-technical-drawing
   - mobile-native
   - rex
   - security-audit
