@@ -20,6 +20,7 @@ homebrew_installed_packages:
   - beszel-agent
   - btop
   - bun
+  - chafa
   # - colima
   - croc
   - deno
