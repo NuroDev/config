@@ -13,6 +13,7 @@ homebrew_installed_packages:
 
   # Containers & Kubernetes
   # - colima                      # Container runtimes on macOS
+  - container                     # Apple's Linux containers in lightweight VMs
   # - docker                      # Build, ship, and run containers
   # - helm                        # Kubernetes package manager
   # - kubernetes-cli              # Kubernetes command-line interface (kubectl)
