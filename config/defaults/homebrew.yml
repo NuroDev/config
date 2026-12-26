@@ -1,10 +1,8 @@
 ---
-homebrew_taps:
+homebrew_taps: []
   # - hashicorp/tap                 # HashiCorp tools (Terraform)
   # - henrygd/beszel                # Source of beszel-agent
   # - oven-sh/bun                   # Source of bun
-  - name: tangled/tap             # Source of the Tangled CLI
-    url: https://tangled.org/tangled.org/homebrew-tap
 
 homebrew_uninstalled_packages: []
 
@@ -54,7 +52,6 @@ homebrew_installed_packages:
   - gh                            # GitHub command-line tool
   - git                           # Distributed version control system
   - lazygit                       # Terminal UI for Git
-  - tangled/tap/tangled           # CLI for Tangled repos, issues, and PRs
 
   # Infrastructure & cloud
   - ansible                       # IT automation and configuration management
