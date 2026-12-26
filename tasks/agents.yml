@@ -52,8 +52,7 @@
       changed_when: false
       check_mode: false
 
-    # `claude plugin install` only resolves marketplaces already on
-    # disk; it never reads the settings file written above.
+    # `claude plugin install` only resolves marketplaces already on disk.
     - name: Register missing Claude Code marketplaces
       ansible.builtin.command:
         argv:

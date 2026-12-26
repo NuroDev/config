@@ -1,7 +1,4 @@
 ---
-# Forked from the CI workflow in @geerlingguy's mac-dev-playbook:
-# https://github.com/geerlingguy/mac-dev-playbook/blob/master/.github/workflows/ci.yml
-
 name: CI
 
 on:
