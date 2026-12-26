@@ -4,10 +4,6 @@ homebrew_taps:
   - name: tangled/tap             # Source of the Tangled CLI
     url: https://tangled.org/tangled.org/homebrew-tap
 
-homebrew_uninstalled_packages: []
-
-homebrew_cask_uninstalled_apps: []
-
 homebrew_installed_packages:
   # Git & GitHub
   - tangled/tap/tangled           # CLI for Tangled repos, issues, and PRs
