@@ -12,6 +12,9 @@ homebrew_installed_packages:
   - moghtech/komodo/periphery     # Agent for Komodo server management
 
 homebrew_cask_apps:
+  # AI
+  - capy                          # Desktop app for coding agents
+
   # Containers & virtualization
   - docker-desktop                # Build, share, and run containers
 

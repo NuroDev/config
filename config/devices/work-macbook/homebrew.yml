@@ -13,6 +13,9 @@ homebrew_cask_apps:
   # AI
   - claude                        # Anthropic's Claude desktop app
 
+  # Browsers
+  - google-chrome                 # Google's web browser
+
   # Containers & virtualization
   - docker-desktop                # Build, share, and run containers
 
