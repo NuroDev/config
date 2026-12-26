@@ -53,7 +53,7 @@ Open [Discord](https://discord.com/) and sign in to your account.
 
 ## Docker
 
-Install a [Docker](https://www.docker.com/)-compatible container runtime, then open it and finish its setup. The playbook does not install one by default.
+The playbook installs [Docker Desktop](https://www.docker.com/) on the work MacBook and [Kiri](https://runkiri.com/) on the personal MacBook. Open the installed one and finish its setup.
 
 ## Visual Studio Code
 
@@ -78,5 +78,5 @@ Reorder the menu bar items to match this order, from right to left:
 - Cleanshot (personal MacBook only)
 - 1Password (personal MacBook only)
 - Klack (personal MacBook only)
-- Docker
+- Docker (work MacBook only)
 - Hot

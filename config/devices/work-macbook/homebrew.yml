@@ -10,4 +10,9 @@ homebrew_installed_packages:
   # Infrastructure & cloud
   - hashicorp/tap/terraform       # Infrastructure as code tool
 
-homebrew_cask_apps: []
+  # Networking
+  - cloudflared                   # Cloudflare Tunnel client
+
+homebrew_cask_apps:
+  # Containers & virtualization
+  - docker-desktop                # Build, share, and run containers

@@ -78,7 +78,6 @@ homebrew_installed_packages:
 
   # Networking
   - croc                          # Securely send files between computers
-  # - cloudflared                 # Cloudflare Tunnel client
   # - dog                         # Command-line DNS client
   # - gping                       # Ping, but with a graph
   # - httpstat                    # curl statistics made simple
