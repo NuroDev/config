@@ -1,120 +1,163 @@
 ---
 homebrew_taps:
-  # - blacktop/homebrew-tap
-  - hashicorp/tap
-  - henrygd/beszel
-  # - oven-sh/bun
-  - name: tangled/tap
+  - hashicorp/tap                 # HashiCorp tools (Terraform)
+  - henrygd/beszel                # Source of beszel-agent
+  - oven-sh/bun                   # Source of bun
+  - name: tangled/tap             # Source of the Tangled CLI
     url: https://tangled.org/tangled.org/homebrew-tap
 
 homebrew_uninstalled_packages:
-  - fnm
-
-homebrew_installed_packages:
-  # - act             # Run GitHub Action runners locally
-  - ansible
-  # - ansible-lint
-  # - awscli
-  # - b2-tools
-  - bat
-  # - beszel-agent
-  - btop
-  # - bun
-  - chafa
-  # - colima
-  - croc
-  # - deno
-  # - docker
-  - dockutil
-  # - dog
-  # - duckdb
-  # - duf
-  # - dust
-  - ffmpeg
-  # - figlet
-  - gh
-  # - gifski
-  - git
-  # - go
-  # - gping
-  - glow
-  # - helm
-  # - hexyl
-  - htop
-  # - httpstat
-  # - hyperfine
-  - imagemagick
-  - jq
-  # - kubernetes-cli
-  - lazydocker
-  - lazygit
-  # - lporg
-  # - lsd
-  # - m-cli
-  - mas
-  - nano
-  - nanorc
-  - nmap
-  # - nushell
-  - oha
-  - ollama
-  - opentofu
-  # - plow
-  # - pocketbase
-  - ripgrep
-  - rustup
-  - sl
-  - spaceship
-  - ssh-copy-id
-  - starship
-  - tangled/tap/tangled
-  # - terraform
-  - tokei
-  - trash
-  - tree
-  - vite-plus
-  - watch
-  - wget
-  - witr
-  - yq
-  - zsh
-  - zsh-autosuggestions
-  - zsh-history-substring-search
-  - zsh-syntax-highlighting
-
-homebrew_cask_apps:
-  - 1password
-  - claude
-  - cleanshot
-  # - cyberduck
-  # - dbngin
-  - discord
-  - font-fira-code
-  - font-jetbrains-mono
-  # - font-montserrat
-  # - font-open-sans
-  # - font-quicksand
-  # - ghostty
-  # - github
-  - helium-browser
-  - hot
-  # - iina
-  # - iterm2
-  - kiri
-  # - monitorcontrol
-  # - mountain-duck
-  # - nucleo
-  # - orbstack
-  - raycast
-  - rex-app
-  - rocket
-  - spotify
-  - tableplus
-  - thebrowsercompany-dia
-  # - utm
-  - visual-studio-code
-  # - yaak
+  - fnm                           # Fast and simple Node.js version manager
 
 homebrew_cask_uninstalled_apps:
-  - qlimagesize
-  - qlmarkdown
+  - qlimagesize                   # Quick Look plugin showing image dimensions
+  - qlmarkdown                    # Quick Look generator for Markdown files
+
+homebrew_installed_packages:
+  # AI
+  - ollama                        # Create, run, and share large language models
+
+  # Containers & Kubernetes
+  # - colima                      # Container runtimes on macOS
+  # - docker                      # Build, ship, and run containers
+  # - helm                        # Kubernetes package manager
+  # - kubernetes-cli              # Kubernetes command-line interface (kubectl)
+  - lazydocker                    # Terminal UI for Docker
+
+  # Data & databases
+  # - duckdb                      # Embeddable SQL OLAP database
+  # - pocketbase                  # Open source backend in a single file
+
+  # Editors
+  - nano                          # GNU nano text editor
+  - nanorc                        # Improved nano syntax highlighting files
+
+  # Files & text
+  - bat                           # `cat` clone with syntax highlighting
+  # - duf                         # Disk usage/free utility, a better df
+  # - dust                        # More intuitive version of du
+  - glow                          # Render Markdown on the CLI
+  # - hexyl                       # Command-line hex viewer
+  - jq                            # Command-line JSON processor
+  # - lsd                         # ls clone with colors and file type icons
+  - ripgrep                       # Fast recursive search tool like grep
+  - tokei                         # Count lines of code, quickly
+  - trash                         # Move files or folders to the trash
+  - tree                          # Display directories as trees
+  - yq                            # Command-line YAML, JSON, and XML processor
+
+  # Fun
+  # - figlet                      # Print strings as ASCII art banners
+  - sl                            # Steam locomotive for when you mistype ls
+
+  # Git & GitHub
+  # - act                         # Run GitHub Action runners locally
+  - gh                            # GitHub command-line tool
+  - git                           # Distributed version control system
+  - lazygit                       # Terminal UI for Git
+  - tangled/tap/tangled           # CLI for Tangled repos, issues, and PRs
+
+  # Infrastructure & cloud
+  - ansible                       # IT automation and configuration management
+  - ansible-lint                  # Linter for Ansible playbooks
+  # - awscli                      # Official AWS command-line interface
+  # - b2-tools                    # Backblaze B2 Cloud Storage CLI
+  # - beszel-agent                # Agent for Beszel server monitoring
+  - opentofu                      # Open source Terraform replacement
+  # - terraform                   # Infrastructure as code tool
+
+  # Languages & runtimes
+  # - bun                         # JavaScript runtime and package manager
+  # - deno                        # Secure runtime for JavaScript and TypeScript
+  # - go                          # Go programming language
+  - rustup                        # Rust toolchain installer
+  - vite-plus                     # Unified toolchain for web development
+
+  # macOS
+  - dockutil                      # Manage macOS Dock items
+  # - m-cli                       # Swiss Army Knife for macOS
+  - mas                           # Mac App Store command-line interface
+
+  # Media
+  - chafa                         # Render images as terminal graphics
+  - ffmpeg                        # Record, convert, and stream audio and video
+  # - gifski                      # High-quality GIF encoder
+  - imagemagick                   # Tools and libraries to manipulate images
+
+  # Networking
+  - croc                          # Securely send files between computers
+  # - dog                         # Command-line DNS client
+  # - gping                       # Ping, but with a graph
+  # - httpstat                    # curl statistics made simple
+  - nmap                          # Network port scanner
+  - oha                           # HTTP load generator with a TUI
+  # - plow                        # HTTP benchmarking tool with live metrics
+  - ssh-copy-id                   # Install a public key on a remote machine
+  - wget                          # Internet file retriever
+
+  # Shell
+  # - nushell                     # Modern shell with structured data
+  - spaceship                     # Zsh prompt for astronauts
+  - starship                      # Cross-shell prompt
+  - zsh                           # Zsh shell
+  - zsh-autosuggestions           # Fish-like autosuggestions for Zsh
+  - zsh-history-substring-search  # Zsh port of Fish shell's history search
+  - zsh-syntax-highlighting       # Fish-like syntax highlighting for Zsh
+
+  # System & processes
+  - btop                          # Resource monitor
+  - htop                          # Interactive process viewer
+  # - hyperfine                   # Command-line benchmarking tool
+  - watch                         # Re-run a command periodically
+  - witr                          # Explain why a process is running
+
+homebrew_cask_apps:
+  # AI
+  - claude                        # Anthropic's Claude desktop app
+
+  # Browsers
+  - helium-browser                # Chromium-based web browser
+  - thebrowsercompany-dia         # Dia web browser
+
+  # Cloud storage
+  # - cyberduck                   # Server and cloud storage browser
+  # - mountain-duck               # Mount servers and cloud storage as disks
+
+  # Communication
+  - discord                       # Voice and text chat
+
+  # Containers & virtualization
+  # - kiri                        # Run Docker images in a Linux VM
+  # - orbstack                    # Docker Desktop replacement
+  # - utm                         # Virtual machines UI using QEMU
+
+  # Development
+  # - dbngin                      # Database version management tool
+  # - github                      # GitHub Desktop client
+  - tableplus                     # Native GUI for relational databases
+  - visual-studio-code            # Code editor
+  # - yaak                        # REST, GraphQL, and gRPC client
+
+  # Fonts
+  - font-fira-code                # Monospaced coding typeface with ligatures
+  - font-jetbrains-mono           # Monospaced coding typeface with ligatures
+  # - font-montserrat             # Geometric sans serif typeface
+  # - font-open-sans              # Humanist sans serif typeface
+  # - font-quicksand              # Rounded sans serif typeface
+
+  # Media
+  # - iina                        # Open source media player
+  - spotify                       # Music streaming service
+
+  # Terminals
+  # - ghostty                     # GPU-accelerated terminal emulator
+  - rex-app                       # Persistent-session terminal multiplexer
+
+  # Utilities
+  - 1password                     # Password manager
+  - cleanshot                     # Screen capture tool
+  - hot                           # Menu bar app showing CPU thermal throttling
+  # - monitorcontrol              # External monitor brightness and volume
+  # - nucleo                      # Icon manager and library
+  - raycast                       # Launcher and productivity tool
+  - rocket                        # Emoji picker
