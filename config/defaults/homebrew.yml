@@ -87,6 +87,7 @@ homebrew_installed_packages:
   # - plow                        # HTTP benchmarking tool with live metrics
   - ssh-copy-id                   # Install a public key on a remote machine
   - wget                          # Internet file retriever
+  - xh                            # Friendly and fast tool for HTTP requests
 
   # Shell
   # - nushell                     # Modern shell with structured data
