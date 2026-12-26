@@ -6,12 +6,9 @@ homebrew_taps:
   - name: tangled/tap             # Source of the Tangled CLI
     url: https://tangled.org/tangled.org/homebrew-tap
 
-homebrew_uninstalled_packages:
-  - fnm                           # Fast and simple Node.js version manager
+homebrew_uninstalled_packages: []
 
-homebrew_cask_uninstalled_apps:
-  - qlimagesize                   # Quick Look plugin showing image dimensions
-  - qlmarkdown                    # Quick Look generator for Markdown files
+homebrew_cask_uninstalled_apps: []
 
 homebrew_installed_packages:
   # AI
@@ -71,6 +68,7 @@ homebrew_installed_packages:
   # Languages & runtimes
   # - bun                         # JavaScript runtime and package manager
   # - deno                        # Secure runtime for JavaScript and TypeScript
+  # - fnm                         # Fast and simple Node.js version manager
   # - go                          # Go programming language
   - rustup                        # Rust toolchain installer
   - vite-plus                     # Unified toolchain for web development
