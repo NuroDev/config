@@ -4,16 +4,6 @@ This repository holds the configuration files and scripts I use to set up a new 
 
 The project uses [Ansible](https://www.ansible.com/) to configure my macOS devices with a single playbook and some community-made roles and collections.
 
-## What I use
-
-- [Dia](https://www.diabrowser.com/) is my preferred browser
-- [Raycast](https://www.raycast.com/) instead of Spotlight
-- [Rex](https://www.superlogical.com/rex) as my terminal
-- zsh with [oh-my-zsh](https://ohmyz.sh/) and its plugins as my shell
-- [Claude Code](https://claude.com/product/claude-code) for AI tooling
-- [Vite+](https://viteplus.dev/) through Homebrew to manage Node.js versions
-- [Docker](https://www.docker.com/) runs my local containers
-
 ## Configuration
 
 The playbook reads its variables from two places, and `tasks/config.yml` merges them before anything else runs:
