@@ -1,5 +1,4 @@
 ---
-# TODO: Use sudo once .osx can be run via root with no user interaction.
 - name: Run .osx dotfiles
   command: "{{ osx_script }}"
   changed_when: false
@@ -20,21 +19,22 @@
   register: ssh_key
 
 - name: Read git signing email
-  # The git module can't read config values.
-  ansible.builtin.command:  # noqa: command-instead-of-module
-    cmd: git config --global user.email
+  community.general.git_config_info:
+    name: user.email
+    scope: global
   register: git_signing_email
-  changed_when: false
+  failed_when: not git_signing_email.config_value
 
 - name: Configure allowed signers for SSH commit signing
   ansible.builtin.copy:
     dest: "{{ ansible_facts['env']['HOME'] }}/.ssh/allowed_signers"
-    content: "{{ git_signing_email.stdout }} {{ ssh_key.public_key }}\n"
+    content: "{{ git_signing_email.config_value }} {{ ssh_key.public_key }}\n"
     mode: '0644'
 
 - name: Create `.hushlogin` file
   ansible.builtin.file:
     path: "{{ ansible_facts['env']['HOME'] }}/.hushlogin"
     state: touch
+    mode: '0644'
     modification_time: preserve
     access_time: preserve
