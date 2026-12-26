@@ -40,11 +40,17 @@
     - name: Merge managed Claude Code settings
       ansible.builtin.copy:
         dest: "{{ ansible_facts['env']['HOME'] }}/.claude/settings.json"
-        content: >-
-          {{ claude_settings_existing.content | default('e30=')
-          | b64decode | from_json
-          | combine(claude_settings, recursive=True) | to_nice_json }}
+        content: "{{ claude_settings_merged | to_nice_json }}"
         mode: '0600'
+      vars:
+        claude_settings_current: >-
+          {{ claude_settings_existing.content | default('e30=')
+          | b64decode | from_json }}
+        claude_settings_merged: >-
+          {{ claude_settings_current
+          | combine(claude_settings, recursive=True) }}
+      # Claude Code reformats this file on save, so compare data, not bytes.
+      when: claude_settings_merged != claude_settings_current
 
     - name: Get registered Claude Code marketplaces
       ansible.builtin.command:
