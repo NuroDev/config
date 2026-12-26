@@ -2,8 +2,8 @@
 
 PLAYBOOK = ansible-playbook playbook.yml $(if $(DEVICE),--extra-vars device=$(DEVICE))
 
-# sudo -A skips Touch ID, see tasks/touch-id.yml. SUDO_ASKPASS is set only for
-# Ansible's own sudo calls because the helper cannot answer Homebrew's.
+# SUDO_ASKPASS is set only for Ansible's own sudo calls because the helper
+# cannot answer Homebrew's.
 PLAYBOOK_SUDO = ANSIBLE_BECOME_EXE='SUDO_ASKPASS="$(CURDIR)/scripts/askpass.sh" sudo' \
 	ANSIBLE_BECOME_FLAGS='-H -A' \
 	$(PLAYBOOK) --ask-become-pass

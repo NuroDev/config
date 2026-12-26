@@ -11,8 +11,7 @@
   become: true
 
 # Ansible already has the password from --ask-become-pass, but sudo tries
-# Touch ID first and asks again for every task. `sudo -A` gets its own PAM
-# service without Touch ID, and `make` and `make packages` run sudo that way.
+# Touch ID first and asks again for every task.
 - name: Add a password-only PAM service for sudo -A
   ansible.builtin.copy:
       dest: /etc/pam.d/sudo_askpass
