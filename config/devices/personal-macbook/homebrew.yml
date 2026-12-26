@@ -1,5 +1,6 @@
 ---
 homebrew_taps:
+  - libracoder/kiri               # Source of the Kiri app
   - name: tangled/tap             # Source of the Tangled CLI
     url: https://tangled.org/tangled.org/homebrew-tap
 
@@ -31,7 +32,7 @@ homebrew_cask_apps:
   - thebrowsercompany-dia         # Dia web browser
 
   # Containers & virtualization
-  - kiri                          # Run Docker images in a Linux VM
+  - libracoder/kiri/kiri          # Run Docker images in a Linux VM
 
   # Networking
   - tailscale-app                 # Mesh VPN based on WireGuard
