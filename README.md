@@ -1,8 +1,80 @@
 # Config
 
-This repository holds the configuration files and scripts I use to set up a new macOS device.
+My macOS setup as code. One [Ansible](https://www.ansible.com/) playbook installs my apps and command-line tools, links my [dotfiles](https://github.com/nurodev/dotfiles), and applies my system settings. Every device shares the same defaults, and each one can add its own config on top.
 
-The project uses [Ansible](https://www.ansible.com/) to configure my macOS devices with a single playbook and some community-made roles and collections.
+Setting up a new device? Start with [Get started](#get-started).
+
+## Usage
+
+Run every command from `~/config`.
+
+### Tasks
+
+| Command         | What it does                                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------------------------ |
+| `make`          | Runs the whole playbook. Asks for your macOS password.                                                       |
+| `make agents`   | Applies the Claude Code settings, skills, and plugins.                                                       |
+| `make dock`     | Sets the Dock items and their order, then restarts the Dock.                                                 |
+| `make dotfiles` | Pulls the latest dotfiles and links them into the home folder.                                               |
+| `make install`  | Installs the Ansible roles and collections the playbook needs. Run it again when `requirements.yml` changes. |
+| `make npm`      | Installs or updates Node.js, npm, pnpm, and the global npm packages.                                         |
+
+Everything else has no command of its own and only runs with `make`: Homebrew, App Store apps, Oh My Zsh, macOS settings, the SSH key, Rust, and Touch ID for `sudo`.
+
+### Devices
+
+By default, the device is the lowercased hostname, so a Mac named `Personal-MacBook` uses `config/devices/personal-macbook/`. If the hostname does not match a directory, the playbook stops with an error. Set `DEVICE` to choose the device yourself:
+
+| Task        | `personal-macbook`                      | `work-macbook`                      | `darkstar`                      |
+| ----------- | --------------------------------------- | ----------------------------------- | ------------------------------- |
+| Everything  | `make DEVICE=personal-macbook`          | `make DEVICE=work-macbook`          | `make DEVICE=darkstar`          |
+| Claude Code | `make agents DEVICE=personal-macbook`   | `make agents DEVICE=work-macbook`   | `make agents DEVICE=darkstar`   |
+| Dock        | `make dock DEVICE=personal-macbook`     | `make dock DEVICE=work-macbook`     | `make dock DEVICE=darkstar`     |
+| Dotfiles    | `make dotfiles DEVICE=personal-macbook` | `make dotfiles DEVICE=work-macbook` | `make dotfiles DEVICE=darkstar` |
+| Node.js     | `make npm DEVICE=personal-macbook`      | `make npm DEVICE=work-macbook`      | `make npm DEVICE=darkstar`      |
+
+`make install` is the same on every device, so it does not need `DEVICE`.
+
+## Get started
+
+1. Install the Xcode Command Line Tools, which include `git`:
+
+   ```zsh
+   xcode-select --install
+   ```
+
+2. Install [Homebrew](https://brew.sh/), then add it to the `$PATH` of the current shell. New shells get it from the dotfiles after the playbook runs.
+
+   ```zsh
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+   ```
+
+3. Install Ansible. Only `personal-macbook` lists `ansible` in its config, so on other devices this manual install is the only one.
+
+   ```zsh
+   brew install ansible
+   ```
+
+4. Clone this repository and install the Ansible roles and collections:
+
+   ```zsh
+   git clone https://github.com/nurodev/config.git ~/config
+   cd ~/config && make install
+   ```
+
+5. If the device is new, [add a directory for it](#add-a-device).
+
+6. Run the playbook, which takes several minutes. Replace `<device>` with a directory name from `config/devices/`:
+
+   ```zsh
+   make DEVICE=<device>
+   ```
+
+7. Follow [MANUAL_SETUP.md](./MANUAL_SETUP.md) for the steps the playbook cannot automate.
+
+> [!NOTE]
+> If some Homebrew commands fail, you may need to agree to Xcode's license or fix another Homebrew issue. Run `brew doctor` to see if this is the case.
 
 ## Configuration
 
@@ -22,143 +94,26 @@ homebrew_cask_apps:
 
 A device cannot remove an entry that the defaults list. An entry that only some devices want belongs in the files of those devices.
 
-The device is the lowercased hostname, so the device `Personal-MacBook` reads `config/devices/personal-macbook/`. Set `DEVICE` to read another directory, for example `make DEVICE=personal-macbook`. The playbook stops with an error if the device has no directory.
+### Add a device
 
-To add a device, create `config/devices/<device>/` and name the files inside however you like. Git does not track an empty directory, so keep a `.gitkeep` file in it until the device has a config file of its own.
+Create `config/devices/<device>/` and name the files inside however you like. Git does not track an empty directory, so keep a `.gitkeep` file in it until the device has a config file of its own.
 
-## Dotfiles
+### Dotfiles
 
-The playbook clones the [dotfiles](https://github.com/nurodev/dotfiles) repository to `~/dotfiles` and links each file that `config/defaults/dotfiles.yml` lists into the home folder. Run `make dotfiles` to pull the latest dotfiles and refresh the links on their own. The pull stops with an error if `~/dotfiles` has uncommitted changes to tracked files or local commits that are not on `main`.
+The playbook clones the dotfiles to `~/dotfiles` and links each file that `config/defaults/dotfiles.yml` lists. The pull stops with an error if `~/dotfiles` has uncommitted changes to tracked files or local commits that are not on `main`.
 
-## AI tooling
+### Claude Code
 
-The [dotfiles](https://github.com/nurodev/dotfiles) repository tracks the Claude Code instruction doc and skills under `.config/agents/`. `config/defaults/agents.yml` declares the Claude Code settings and plugins that symlinks cannot express, and `tasks/agents.yml` applies them. Run `make agents` to apply them on their own.
+The dotfiles track the instruction doc and skills under `.config/agents/`. `config/defaults/agents.yml` declares the settings and plugins that symlinks cannot express. Claude Code rewrites its own `settings.json`, so `tasks/agents.yml` merges the declared keys over the existing file instead of replacing it.
 
-Claude Code rewrites its own `settings.json`, so `tasks/agents.yml` merges the declared keys over the existing file instead of replacing it.
+### Node.js
 
-## Node.js
+Vite+ manages Node.js, npm, and pnpm, and replaces Corepack. `config/defaults/npm.yml` lists the global packages and sets `vite_plus_nodejs_version: latest`, which tracks the Node.js Current release. The dotfiles shell setup loads the environment and completions that Vite+ generates.
 
-Vite+ tracks the Node.js Current release through `vite_plus_nodejs_version: latest` in `config/defaults/npm.yml`. The playbook installs global tools with `vp install -g`. Vite+ manages npm and pnpm directly and replaces Corepack. The dotfiles shell setup loads the environment and completions that Vite+ generates.
-
-## Get started
-
-Before you use this project, complete these steps:
-
-<details>
-
-<summary>Install Xcode Command Line Tools</summary>
-
-Every macOS device used for development needs the Xcode Command Line Tools. Install them with this command:
-
-```zsh
-xcode-select --install
-```
-
-</details>
-
----
-
-<details>
-
-<summary>Install Homebrew</summary>
-
-Install [Homebrew](https://brew.sh/) with its install script:
-
-```zsh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-The script does not add Homebrew to the `$PATH` of the current shell. Add it with the command from the "Next steps" output of the script:
-
-```zsh
-eval "$(/opt/homebrew/bin/brew shellenv zsh)"
-```
-
-New shells get Homebrew on their `$PATH` from the dotfiles shell setup after the playbook runs.
-
-</details>
-
----
-
-<details>
-
-<summary>Install Ansible</summary>
-
-Install Ansible with Homebrew:
-
-```zsh
-brew install ansible
-```
-
-Only `config/devices/personal-macbook/homebrew.yml` lists `ansible`, so later playbook runs keep it installed on that device alone. On other devices, this manual install is the only one.
-
-</details>
-
----
-
-<details>
-
-<summary>Clone the repository</summary>
-
-With those tools installed, clone this repository:
-
-```zsh
-git clone https://github.com/nurodev/config.git ~/config
-```
-
-The Xcode Command Line Tools include `git`.
-
-</details>
-
----
-
-<details>
-
-<summary>Install Ansible collections</summary>
-
-This project depends on community-made Ansible collections and roles, such as `community.general`. Install them with the `install` target in the Makefile:
-
-```zsh
-cd ~/config && make install
-```
-
-</details>
-
----
-
-<details>
-
-<summary>Run the playbook</summary>
-
-The playbook needs a directory for the device under `config/devices/`. See [Configuration](#configuration) to add one for a new device.
-
-Run the playbook to configure the device:
-
-```zsh
-cd ~/config && make
-```
-
-After several minutes, the playbook finishes and the device is configured.
-
-> [!NOTE]  
-> If some Homebrew commands fail, you may need to agree to Xcode's license or fix another Homebrew issue. Run `brew doctor` to see if this is the case.
-
-</details>
-
----
-
-<details>
-
-<summary>Manual steps</summary>
-
-The playbook cannot automate everything. [MANUAL_SETUP.md](./MANUAL_SETUP.md) lists the steps to do by hand after the playbook finishes.
-
-</details>
-
-### Linux support
+## Linux support
 
 This branch supports macOS only. The `omarchy` branch holds an old Arch Linux and Hyprland setup that I no longer maintain.
 
-### Credits
+## Credits
 
 Thanks to [Jeff Geerling (@geerlingguy)](https://github.com/geerlingguy). His repository to set up a new macOS device for development, [`mac-dev-playbook`](https://github.com/geerlingguy/mac-dev-playbook), was a large help and a good source of information. I used it to give this project a similar structure, adapted to my own requirements.
