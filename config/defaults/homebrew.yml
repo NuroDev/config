@@ -85,7 +85,6 @@ homebrew_installed_packages:
 
   # Shell
   # - nushell                     # Modern shell with structured data
-  - spaceship                     # Zsh prompt for astronauts
   - starship                      # Cross-shell prompt
   - zsh                           # Zsh shell
   - zsh-autosuggestions           # Fish-like autosuggestions for Zsh
