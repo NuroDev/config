@@ -74,16 +74,6 @@ claude_settings:
     enabled: true
     mode: hold
 
-claude_plugins:
-  - cloudflare@cloudflare
-  - frontend-design@claude-plugins-official
-  - mattpocock-skills@claude-plugins-official
-  - pstack@cursor-plugins
-  - rust-analyzer-lsp@claude-plugins-official
-  - security-guidance@claude-plugins-official
-  - swift-lsp@claude-plugins-official
-  - typescript-lsp@claude-plugins-official
-
 claude_plugins_retired:
   - code-review@claude-plugins-official
   - feature-dev@claude-plugins-official
