@@ -44,5 +44,6 @@ homebrew_cask_apps:
   # Utilities
   - 1password                     # Password manager
   - cleanshot                     # Screen capture tool
+  - nucleo                        # Icon manager and library
   - raycast                       # Launcher and productivity tool
   - rocket                        # Emoji picker
