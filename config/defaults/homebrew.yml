@@ -29,7 +29,7 @@ homebrew_installed_packages:
 
   # Files & text
   - bat                           # `cat` clone with syntax highlighting
-  # - duf                         # Disk usage/free utility, a better df
+  - duf                           # Disk usage/free utility, a better df
   # - dust                        # More intuitive version of du
   - glow                          # Render Markdown on the CLI
   # - hexyl                       # Command-line hex viewer
