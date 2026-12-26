@@ -51,9 +51,9 @@ Open [Spotify](https://www.spotify.com/) and sign in to your account.
 
 Open [Discord](https://discord.com/) and sign in to your account.
 
-## OrbStack
+## Docker
 
-Open [OrbStack](https://orbstack.com/) and sign in to your account.
+Install a [Docker](https://www.docker.com/)-compatible container runtime, then open it and finish its setup. The playbook does not install one by default.
 
 ## Visual Studio Code
 
@@ -82,5 +82,5 @@ Reorder the menu bar items to match this order, from right to left:
 - Cleanshot
 - 1Password
 - Klack
-- OrbStack
+- Docker
 - Hot
