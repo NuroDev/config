@@ -1,9 +1,9 @@
 ---
 homebrew_taps:
-  - blacktop/homebrew-tap
+  # - blacktop/homebrew-tap
   - hashicorp/tap
   - henrygd/beszel
-  - oven-sh/bun
+  # - oven-sh/bun
   - name: tangled/tap
     url: https://tangled.org/tangled.org/homebrew-tap
 
@@ -11,23 +11,23 @@ homebrew_uninstalled_packages:
   - fnm
 
 homebrew_installed_packages:
-  # - act
+  # - act             # Run GitHub Action runners locally
   - ansible
   # - ansible-lint
   # - awscli
   # - b2-tools
   - bat
-  - beszel-agent
+  # - beszel-agent
   - btop
-  - bun
+  # - bun
   - chafa
   # - colima
   - croc
-  - deno
+  # - deno
   # - docker
   - dockutil
   # - dog
-  - duckdb
+  # - duckdb
   # - duf
   # - dust
   - ffmpeg
@@ -41,7 +41,7 @@ homebrew_installed_packages:
   # - helm
   # - hexyl
   - htop
-  - httpstat
+  # - httpstat
   # - hyperfine
   - imagemagick
   - jq
@@ -68,7 +68,7 @@ homebrew_installed_packages:
   - ssh-copy-id
   - starship
   - tangled/tap/tangled
-  - terraform
+  # - terraform
   - tokei
   - trash
   - tree
@@ -94,23 +94,26 @@ homebrew_cask_apps:
   # - font-montserrat
   # - font-open-sans
   # - font-quicksand
-  - ghostty
-  - github
+  # - ghostty
+  # - github
+  - helium-browser
   - hot
   # - iina
   # - iterm2
+  - kiri
   # - monitorcontrol
   # - mountain-duck
   # - nucleo
-  - orbstack
+  # - orbstack
   - raycast
+  - rex-app
   - rocket
   - spotify
   - tableplus
   - thebrowsercompany-dia
   # - utm
   - visual-studio-code
-  - yaak
+  # - yaak
 
 homebrew_cask_uninstalled_apps:
   - qlimagesize
