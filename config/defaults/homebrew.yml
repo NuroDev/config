@@ -121,7 +121,7 @@ homebrew_cask_apps:
   # Development
   # - dbngin                      # Database version management tool
   # - github                      # GitHub Desktop client
-  - tableplus                     # Native GUI for relational databases
+  # - tableplus                   # Native GUI for relational databases
   - visual-studio-code            # Code editor
   # - yaak                        # REST, GraphQL, and gRPC client
 
