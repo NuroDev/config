@@ -3,5 +3,18 @@ dock_browser:
   name: "Google Chrome"
   path: "/Applications/Google Chrome.app/"
 
-dockitems_remove:
-  - Safari
+dockitems_remove: []
+
+dockitems_persist:
+  - name: "Spotify"
+    path: "/Applications/Spotify.app/"
+    pos: 3
+  - name: "Visual Studio Code"
+    path: "/Applications/Visual Studio Code.app/"
+    pos: 4
+  - name: "Rex"
+    path: "/Applications/Rex.app/"
+    pos: 5
+  - name: "Claude"
+    path: "/Applications/Claude.app/"
+    pos: 6

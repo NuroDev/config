@@ -100,15 +100,9 @@ homebrew_installed_packages:
   - witr                          # Explain why a process is running
 
 homebrew_cask_apps:
-  # AI
-  - claude                        # Anthropic's Claude desktop app
-
   # Cloud storage
   # - cyberduck                   # Server and cloud storage browser
   # - mountain-duck               # Mount servers and cloud storage as disks
-
-  # Communication
-  - discord                       # Voice and text chat
 
   # Containers & virtualization
   # - orbstack                    # Docker Desktop replacement
@@ -130,7 +124,6 @@ homebrew_cask_apps:
 
   # Media
   # - iina                        # Open source media player
-  - spotify                       # Music streaming service
 
   # Terminals
   # - ghostty                     # GPU-accelerated terminal emulator
@@ -140,5 +133,3 @@ homebrew_cask_apps:
   - hot                           # Menu bar app showing CPU thermal throttling
   # - monitorcontrol              # External monitor brightness and volume
   # - nucleo                      # Icon manager and library
-  - raycast                       # Launcher and productivity tool
-  - rocket                        # Emoji picker

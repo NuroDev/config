@@ -29,21 +29,3 @@ dockitems_persist:
   - name: "Calendar"
     path: "/Applications/Calendar.app/"
     pos: 2
-  - name: "Spotify"
-    path: "/Applications/Spotify.app/"
-    pos: 3
-  - name: "Visual Studio Code"
-    path: "/Applications/Visual Studio Code.app/"
-    pos: 4
-  - name: "Rex"
-    path: "/Applications/Rex.app/"
-    pos: 5
-  - name: "Claude"
-    path: "/Applications/Claude.app/"
-    pos: 6
-  - name: "Capy"
-    path: "/Applications/Capy.app/"
-    pos: 7
-  - name: "Discord"
-    path: "/Applications/Discord.app/"
-    pos: 8

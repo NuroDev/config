@@ -20,15 +20,22 @@ homebrew_installed_packages:
 
 homebrew_cask_apps:
   # AI
+  - claude                        # Anthropic's Claude desktop app
   - grok-bot                      # AI teammates that work across apps and tools
 
   # Browsers
   - helium-browser                # Chromium-based web browser
   - thebrowsercompany-dia         # Dia web browser
 
+  # Communication
+  - discord                       # Voice and text chat
+
   # Containers & virtualization
   # - libracoder/kiri/kiri        # Run Docker images in a Linux VM
   - orbstack                      # Docker Desktop replacement
+
+  # Media
+  - spotify                       # Music streaming service
 
   # Networking
   - tailscale-app                 # Mesh VPN based on WireGuard
@@ -36,3 +43,5 @@ homebrew_cask_apps:
   # Utilities
   - 1password                     # Password manager
   - cleanshot                     # Screen capture tool
+  - raycast                       # Launcher and productivity tool
+  - rocket                        # Emoji picker

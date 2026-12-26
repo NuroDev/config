@@ -1,0 +1,13 @@
+---
+dockitems_remove: []
+
+dockitems_persist:
+  - name: "Visual Studio Code"
+    path: "/Applications/Visual Studio Code.app/"
+    pos: 3
+  - name: "Rex"
+    path: "/Applications/Rex.app/"
+    pos: 4
+  - name: "Capy"
+    path: "/Applications/Capy.app/"
+    pos: 5

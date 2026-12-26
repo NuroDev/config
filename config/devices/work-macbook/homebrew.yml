@@ -10,5 +10,15 @@ homebrew_installed_packages:
   - cloudflared                   # Cloudflare Tunnel client
 
 homebrew_cask_apps:
+  # AI
+  - claude                        # Anthropic's Claude desktop app
+
   # Containers & virtualization
   - docker-desktop                # Build, share, and run containers
+
+  # Media
+  - spotify                       # Music streaming service
+
+  # Utilities
+  - raycast                       # Launcher and productivity tool
+  - rocket                        # Emoji picker

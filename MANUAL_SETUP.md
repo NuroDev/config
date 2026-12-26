@@ -30,7 +30,7 @@ The first playbook run skips the private assets repository because GitHub does n
   - Change the default search engine to `DuckDuckGo`.
 - Sign in to the accounts you need on the websites you use often.
 
-## Rocket (emojis)
+## Rocket (emojis, MacBooks only)
 
 - Enable the setting to start Rocket at login.
 - Add [Raycast](https://www.raycast.com/) to the list of disabled apps.
@@ -45,11 +45,11 @@ The first playbook run skips the private assets repository because GitHub does n
 
 - Enable the setting to start Hot at login.
 
-## Spotify
+## Spotify (MacBooks only)
 
 Open [Spotify](https://www.spotify.com/) and sign in to your account.
 
-## Discord
+## Discord (personal MacBook only)
 
 Open [Discord](https://discord.com/) and sign in to your account.
 
@@ -76,7 +76,7 @@ Reorder the menu bar items to match this order, from right to left:
 - Spotlight Search
 - WiFi
 - Battery
-- Rocket
+- Rocket (MacBooks only)
 - Cleanshot (personal MacBook only)
 - 1Password (personal MacBook only)
 - Klack (personal MacBook only)
