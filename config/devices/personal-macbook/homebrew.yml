@@ -14,6 +14,7 @@ homebrew_installed_packages:
   # Infrastructure & cloud
   - ansible                       # IT automation and configuration management
   - ansible-lint                  # Linter for Ansible playbooks
+  - opentofu                      # Open source Terraform replacement
 
   # Languages & runtimes
   - xcodegen                      # Generate Xcode projects from a spec file

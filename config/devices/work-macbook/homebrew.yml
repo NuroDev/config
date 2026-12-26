@@ -1,0 +1,13 @@
+---
+homebrew_taps:
+  - hashicorp/tap                 # HashiCorp tools (Terraform)
+
+homebrew_uninstalled_packages: []
+
+homebrew_cask_uninstalled_apps: []
+
+homebrew_installed_packages:
+  # Infrastructure & cloud
+  - hashicorp/tap/terraform       # Infrastructure as code tool
+
+homebrew_cask_apps: []

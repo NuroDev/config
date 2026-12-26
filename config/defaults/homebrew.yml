@@ -1,6 +1,5 @@
 ---
 homebrew_taps: []
-  # - hashicorp/tap                 # HashiCorp tools (Terraform)
   # - henrygd/beszel                # Source of beszel-agent
   # - oven-sh/bun                   # Source of bun
 
@@ -57,8 +56,6 @@ homebrew_installed_packages:
   # - awscli                      # Official AWS command-line interface
   # - b2-tools                    # Backblaze B2 Cloud Storage CLI
   # - beszel-agent                # Agent for Beszel server monitoring
-  - opentofu                      # Open source Terraform replacement
-  # - terraform                   # Infrastructure as code tool
 
   # Languages & runtimes
   # - bun                         # JavaScript runtime and package manager
