@@ -1,8 +1,8 @@
 ---
 homebrew_taps:
-  - hashicorp/tap                 # HashiCorp tools (Terraform)
-  - henrygd/beszel                # Source of beszel-agent
-  - oven-sh/bun                   # Source of bun
+  # - hashicorp/tap                 # HashiCorp tools (Terraform)
+  # - henrygd/beszel                # Source of beszel-agent
+  # - oven-sh/bun                   # Source of bun
   - name: tangled/tap             # Source of the Tangled CLI
     url: https://tangled.org/tangled.org/homebrew-tap
 
@@ -15,7 +15,7 @@ homebrew_cask_uninstalled_apps:
 
 homebrew_installed_packages:
   # AI
-  - ollama                        # Create, run, and share large language models
+  # - ollama                      # Create, run, and share large language models
 
   # Containers & Kubernetes
   # - colima                      # Container runtimes on macOS
