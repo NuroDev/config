@@ -8,6 +8,33 @@ homebrew_uninstalled_packages: []
 homebrew_cask_uninstalled_apps: []
 
 homebrew_installed_packages:
+  # Git & GitHub
   - tangled/tap/tangled           # CLI for Tangled repos, issues, and PRs
 
-homebrew_cask_apps: []
+  # Infrastructure & cloud
+  - ansible                       # IT automation and configuration management
+  - ansible-lint                  # Linter for Ansible playbooks
+
+  # Languages & runtimes
+  - xcodegen                      # Generate Xcode projects from a spec file
+
+  # Media
+  - yt-dlp                        # Command-line audio and video downloader
+
+homebrew_cask_apps:
+  # AI
+  - grok-bot                      # AI teammates that work across apps and tools
+
+  # Browsers
+  - helium-browser                # Chromium-based web browser
+  - thebrowsercompany-dia         # Dia web browser
+
+  # Containers & virtualization
+  - kiri                          # Run Docker images in a Linux VM
+
+  # Networking
+  - tailscale-app                 # Mesh VPN based on WireGuard
+
+  # Utilities
+  - 1password                     # Password manager
+  - cleanshot                     # Screen capture tool

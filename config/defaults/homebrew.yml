@@ -54,8 +54,6 @@ homebrew_installed_packages:
   - lazygit                       # Terminal UI for Git
 
   # Infrastructure & cloud
-  - ansible                       # IT automation and configuration management
-  - ansible-lint                  # Linter for Ansible playbooks
   # - awscli                      # Official AWS command-line interface
   # - b2-tools                    # Backblaze B2 Cloud Storage CLI
   # - beszel-agent                # Agent for Beszel server monitoring
@@ -69,7 +67,6 @@ homebrew_installed_packages:
   # - go                          # Go programming language
   - rustup                        # Rust toolchain installer
   - vite-plus                     # Unified toolchain for web development
-  - xcodegen                      # Generate Xcode projects from a spec file
 
   # macOS
   - dockutil                      # Manage macOS Dock items
@@ -81,7 +78,6 @@ homebrew_installed_packages:
   - ffmpeg                        # Record, convert, and stream audio and video
   # - gifski                      # High-quality GIF encoder
   - imagemagick                   # Tools and libraries to manipulate images
-  - yt-dlp                        # Command-line audio and video downloader
 
   # Networking
   - croc                          # Securely send files between computers
@@ -114,11 +110,6 @@ homebrew_installed_packages:
 homebrew_cask_apps:
   # AI
   - claude                        # Anthropic's Claude desktop app
-  - grok-bot                      # AI teammates that work across apps and tools
-
-  # Browsers
-  - helium-browser                # Chromium-based web browser
-  - thebrowsercompany-dia         # Dia web browser
 
   # Cloud storage
   # - cyberduck                   # Server and cloud storage browser
@@ -128,7 +119,6 @@ homebrew_cask_apps:
   - discord                       # Voice and text chat
 
   # Containers & virtualization
-  # - kiri                        # Run Docker images in a Linux VM
   # - orbstack                    # Docker Desktop replacement
   # - utm                         # Virtual machines UI using QEMU
 
@@ -146,9 +136,6 @@ homebrew_cask_apps:
   # - font-open-sans              # Humanist sans serif typeface
   # - font-quicksand              # Rounded sans serif typeface
 
-  # Networking
-  - tailscale-app                 # Mesh VPN based on WireGuard
-
   # Media
   # - iina                        # Open source media player
   - spotify                       # Music streaming service
@@ -158,8 +145,6 @@ homebrew_cask_apps:
   - rex-app                       # Persistent-session terminal multiplexer
 
   # Utilities
-  - 1password                     # Password manager
-  - cleanshot                     # Screen capture tool
   - hot                           # Menu bar app showing CPU thermal throttling
   # - monitorcontrol              # External monitor brightness and volume
   # - nucleo                      # Icon manager and library

@@ -90,7 +90,7 @@ Install Ansible with Homebrew:
 brew install ansible
 ```
 
-`config/defaults/homebrew.yml` lists `ansible`, so later playbook runs keep it installed.
+Only `config/devices/personal-macbook/homebrew.yml` lists `ansible`, so later playbook runs keep it installed on that device alone. On other devices, this manual install is the only one.
 
 </details>
 

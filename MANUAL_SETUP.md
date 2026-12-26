@@ -2,7 +2,7 @@
 
 Some setup steps cannot be automated. Like Jeff Geerling's [`mac-dev-playbook/full-mac-setup.md`](https://github.com/geerlingguy/mac-dev-playbook/blob/master/full-mac-setup.md) guide, this guide covers the steps to do by hand after the playbook runs on a new macOS device.
 
-## Password manager
+## Password manager (personal MacBook only)
 
 Open [1Password](https://1password.com/) and sign in to your account.
 
@@ -22,7 +22,7 @@ If `gh` isn't authenticated yet, add the same key twice at <https://github.com/s
 
 ## Browser
 
-- Open Dia and sign in to your account when it prompts you.
+- Open Dia (personal MacBook) or Google Chrome (work MacBook) and sign in to your account when it prompts you.
 - Configure settings:
   - Enable the `Warn before quit` option.
   - Change the default search engine to `DuckDuckGo`.
@@ -75,8 +75,8 @@ Reorder the menu bar items to match this order, from right to left:
 - WiFi
 - Battery
 - Rocket
-- Cleanshot
-- 1Password
+- Cleanshot (personal MacBook only)
+- 1Password (personal MacBook only)
 - Klack (personal MacBook only)
 - Docker
 - Hot
