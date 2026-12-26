@@ -38,12 +38,14 @@ homebrew_installed_packages:
   # - dust                        # More intuitive version of du
   - glow                          # Render Markdown on the CLI
   # - hexyl                       # Command-line hex viewer
+  - htmlq                         # Extract HTML content with CSS selectors
   - jq                            # Command-line JSON processor
-  # - lsd                         # ls clone with colors and file type icons
+  - lsd                           # ls clone with colors and file type icons
   - ripgrep                       # Fast recursive search tool like grep
   - tokei                         # Count lines of code, quickly
   - trash                         # Move files or folders to the trash
   - tree                          # Display directories as trees
+  - yamllint                      # Linter for YAML files
   - yq                            # Command-line YAML, JSON, and XML processor
 
   # Fun
@@ -72,6 +74,7 @@ homebrew_installed_packages:
   # - go                          # Go programming language
   - rustup                        # Rust toolchain installer
   - vite-plus                     # Unified toolchain for web development
+  - xcodegen                      # Generate Xcode projects from a spec file
 
   # macOS
   - dockutil                      # Manage macOS Dock items
@@ -83,9 +86,11 @@ homebrew_installed_packages:
   - ffmpeg                        # Record, convert, and stream audio and video
   # - gifski                      # High-quality GIF encoder
   - imagemagick                   # Tools and libraries to manipulate images
+  - yt-dlp                        # Command-line audio and video downloader
 
   # Networking
   - croc                          # Securely send files between computers
+  # - cloudflared                 # Cloudflare Tunnel client
   # - dog                         # Command-line DNS client
   # - gping                       # Ping, but with a graph
   # - httpstat                    # curl statistics made simple
@@ -114,6 +119,7 @@ homebrew_installed_packages:
 homebrew_cask_apps:
   # AI
   - claude                        # Anthropic's Claude desktop app
+  - grok-bot                      # AI teammates that work across apps and tools
 
   # Browsers
   - helium-browser                # Chromium-based web browser
@@ -144,6 +150,9 @@ homebrew_cask_apps:
   # - font-montserrat             # Geometric sans serif typeface
   # - font-open-sans              # Humanist sans serif typeface
   # - font-quicksand              # Rounded sans serif typeface
+
+  # Networking
+  - tailscale-app                 # Mesh VPN based on WireGuard
 
   # Media
   # - iina                        # Open source media player
