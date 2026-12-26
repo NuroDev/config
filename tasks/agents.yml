@@ -82,8 +82,9 @@
     - name: Select the Claude Code plugins still to install
       ansible.builtin.set_fact:
         claude_missing_plugins: >-
-          {{ claude_plugins | difference(claude_installed_plugins.stdout
-          | from_json | selectattr('scope', 'equalto', 'user')
+          {{ claude_settings.enabledPlugins | list
+          | difference(claude_installed_plugins.stdout | from_json
+          | selectattr('scope', 'equalto', 'user')
           | map(attribute='id') | list) }}
 
     - name: Refresh Claude Code marketplaces before installing
