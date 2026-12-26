@@ -1,8 +1,25 @@
 ---
-homebrew_taps: []
+homebrew_taps:
+  - henrygd/beszel                # Source of beszel-agent
+  - moghtech/komodo               # Source of periphery
 
 homebrew_installed_packages:
   # AI
   - ollama                        # Create, run, and share large language models
 
-homebrew_cask_apps: []
+  # Infrastructure & cloud
+  - henrygd/beszel/beszel-agent   # Agent for Beszel server monitoring
+  - moghtech/komodo/periphery     # Agent for Komodo server management
+
+homebrew_cask_apps:
+  # Containers & virtualization
+  - docker-desktop                # Build, share, and run containers
+
+  # Media
+  - plex-media-server             # Home media server
+
+  # Networking
+  - tailscale-app                 # Mesh VPN based on WireGuard
+
+  # Utilities
+  - domzilla-caffeine             # Menu bar app that keeps the Mac awake
