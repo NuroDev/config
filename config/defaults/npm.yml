@@ -2,6 +2,7 @@
 vite_plus_global_packages:
   - name: "@antfu/ni"
   - name: "@anthropic-ai/claude-code"
+  - name: "@earendil-works/pi-coding-agent"
   - name: cf
   - name: jsr
   - name: workerd
