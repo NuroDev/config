@@ -89,6 +89,7 @@ homebrew_installed_packages:
   - starship                      # Cross-shell prompt
   - zsh                           # Zsh shell
   - zsh-autosuggestions           # Fish-like autosuggestions for Zsh
+  - zsh-completions               # Additional completion definitions for Zsh
   - zsh-history-substring-search  # Zsh port of Fish shell's history search
   - zsh-syntax-highlighting       # Fish-like syntax highlighting for Zsh
 
