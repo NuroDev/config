@@ -20,6 +20,8 @@ gh ssh-key add ~/.ssh/id_ed25519.pub --type signing --title "$(scutil --get Comp
 
 If `gh` isn't authenticated yet, add the same key twice at <https://github.com/settings/ssh/new>, once as an _Authentication Key_ and once as a _Signing Key_.
 
+The first playbook run skips the private assets repository because GitHub does not know the key yet. Clone it now with `make assets DEVICE=<device>`.
+
 ## Browser
 
 - Open Dia (personal MacBook) or Google Chrome (work MacBook) and sign in to your account when it prompts you.

@@ -14,6 +14,7 @@ Run every command from `~/config`.
 | --------------- | ------------------------------------------------------------------------------------------------------------ |
 | `make`          | Runs the whole playbook. Asks for your macOS password.                                                       |
 | `make agents`   | Applies the Claude Code settings, skills, and plugins.                                                       |
+| `make assets`   | Clones the private assets repository to `~/assets`. Needs your SSH key on GitHub.                            |
 | `make dock`     | Sets the Dock items and their order, then restarts the Dock.                                                 |
 | `make dotfiles` | Pulls the latest dotfiles and links them into the home folder.                                               |
 | `make install`  | Installs the Ansible roles and collections the playbook needs. Run it again when `requirements.yml` changes. |
@@ -29,6 +30,7 @@ By default, the device is the lowercased hostname, so a Mac named `Personal-MacB
 | ----------- | --------------------------------------- | ----------------------------------- | ------------------------------- |
 | Everything  | `make DEVICE=personal-macbook`          | `make DEVICE=work-macbook`          | `make DEVICE=darkstar`          |
 | Claude Code | `make agents DEVICE=personal-macbook`   | `make agents DEVICE=work-macbook`   | `make agents DEVICE=darkstar`   |
+| Assets      | `make assets DEVICE=personal-macbook`   | `make assets DEVICE=work-macbook`   | `make assets DEVICE=darkstar`   |
 | Dock        | `make dock DEVICE=personal-macbook`     | `make dock DEVICE=work-macbook`     | `make dock DEVICE=darkstar`     |
 | Dotfiles    | `make dotfiles DEVICE=personal-macbook` | `make dotfiles DEVICE=work-macbook` | `make dotfiles DEVICE=darkstar` |
 | Node.js     | `make npm DEVICE=personal-macbook`      | `make npm DEVICE=work-macbook`      | `make npm DEVICE=darkstar`      |

@@ -27,6 +27,8 @@
   tasks:
     - ansible.builtin.import_tasks: tasks/system.yml
     - ansible.builtin.import_tasks: tasks/assets.yml
+      tags:
+        - assets
     - ansible.builtin.import_tasks: tasks/extra-packages.yml
     - ansible.builtin.import_tasks: tasks/vite-plus.yml
       tags:

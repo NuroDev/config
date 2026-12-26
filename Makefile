@@ -1,4 +1,4 @@
-.PHONY: agents default dock dotfiles install npm
+.PHONY: agents assets default dock dotfiles install npm
 
 PLAYBOOK = ansible-playbook playbook.yml $(if $(DEVICE),--extra-vars device=$(DEVICE))
 
@@ -7,6 +7,9 @@ default:
 
 agents:
 	$(PLAYBOOK) --tags agents
+
+assets:
+	$(PLAYBOOK) --tags assets
 
 dock:
 	$(PLAYBOOK) --tags dock
