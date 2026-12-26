@@ -55,7 +55,7 @@ Open [Discord](https://discord.com/) and sign in to your account.
 
 ## Docker
 
-The playbook installs [Docker Desktop](https://www.docker.com/) on the work MacBook and [Kiri](https://runkiri.com/) on the personal MacBook. Open the installed one and finish its setup.
+The playbook installs [Docker Desktop](https://www.docker.com/) on the work MacBook and [OrbStack](https://orbstack.dev/) on the personal MacBook. Open the installed one and finish its setup.
 
 ## Visual Studio Code
 
