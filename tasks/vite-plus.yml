@@ -3,6 +3,8 @@
   environment:
     PATH: "{{ homebrew_prefix }}/bin:{{ ansible_facts['env']['PATH'] }}"
     VP_NODE_VERSION: ""
+    # npm 12 skips install scripts, and this one installs the claude binary.
+    npm_config_allow_scripts: "@anthropic-ai/claude-code"
   block:
     - name: Set up Vite+ shims and shell environment
       ansible.builtin.command:
