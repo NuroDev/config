@@ -1,6 +1,7 @@
 ---
 - name: Configure Claude Code
   environment:
+    GIT_CONFIG_GLOBAL: /dev/null
     PATH: >-
       {{ ansible_facts['env']['HOME'] }}/.local/share/vite-plus/bin:{{
       homebrew_prefix }}/bin:{{ ansible_facts['env']['PATH'] }}
