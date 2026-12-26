@@ -1,0 +1,49 @@
+---
+- name: Check the device has a config directory
+  ansible.builtin.assert:
+    that: device_config_dir is ansible.builtin.directory
+    fail_msg: >-
+      No config directory for the device "{{ device }}". Create
+      config/devices/{{ device }}/ or pick an existing device with
+      `make DEVICE=<name>`.
+    quiet: true
+
+- name: Create a file to hold the merged config
+  ansible.builtin.tempfile:
+    prefix: config.
+    suffix: .yml
+  register: config_merged_file
+  changed_when: false
+  check_mode: false
+
+# The files are merged as raw YAML, so a `{{ }}` expression in a value
+# stays text. include_vars only treats a value as a template when it
+# reads it from a file, which is why the merged config goes through one.
+- name: Merge the device config over the defaults
+  ansible.builtin.copy:
+    dest: "{{ config_merged_file.path }}"
+    content: >-
+      {{ query('ansible.builtin.file', *config_files)
+      | map('ansible.builtin.from_yaml') | select
+      | ansible.builtin.combine(recursive=true, list_merge='append_rp')
+      | ansible.builtin.to_nice_yaml }}
+    mode: '0600'
+  vars:
+    config_files: >-
+      {{ (query('ansible.builtin.fileglob',
+      playbook_dir ~ '/config/defaults/*.yml') | sort)
+      + (query('ansible.builtin.fileglob',
+      device_config_dir ~ '/*.yml') | sort) }}
+  changed_when: false
+  check_mode: false
+
+- name: Load the merged config
+  ansible.builtin.include_vars:
+    file: "{{ config_merged_file.path }}"
+
+- name: Remove the merged config file
+  ansible.builtin.file:
+    path: "{{ config_merged_file.path }}"
+    state: absent
+  changed_when: false
+  check_mode: false

@@ -1,16 +1,13 @@
 ---
 - name: Configure macOS
   hosts: localhost
-  vars_files:
-    - config/agents.yml
-    - config/dock.yml
-    - config/dotfiles.yml
-    - config/homebrew.yml
-    - config/mas.yml
-    - config/npm.yml
-    - config/oh-my-zsh.yml
-    - config/rust.yml
-    - config/system.yml
+  vars:
+    device: "{{ ansible_facts['hostname'] | lower }}"
+    device_config_dir: "{{ playbook_dir }}/config/devices/{{ device }}"
+  pre_tasks:
+    - ansible.builtin.import_tasks: tasks/config.yml
+      tags:
+        - always
   roles:
     - role: elliotweiser.osx-command-line-tools
     - role: geerlingguy.mac.homebrew

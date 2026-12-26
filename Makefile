@@ -1,20 +1,22 @@
 .PHONY: agents default dock dotfiles install npm
 
+PLAYBOOK = ansible-playbook playbook.yml $(if $(DEVICE),--extra-vars device=$(DEVICE))
+
 default:
-	ansible-playbook playbook.yml --ask-become-pass
+	$(PLAYBOOK) --ask-become-pass
 
 agents:
-	ansible-playbook playbook.yml --tags agents
+	$(PLAYBOOK) --tags agents
 
 dock:
-	ansible-playbook playbook.yml --tags dock
+	$(PLAYBOOK) --tags dock
 	killall Dock
 
 dotfiles:
-	ansible-playbook playbook.yml --tags dotfiles
+	$(PLAYBOOK) --tags dotfiles
 
 install:
 	ansible-galaxy install -r requirements.yml
 
 npm:
-	ansible-playbook playbook.yml --tags npm
+	$(PLAYBOOK) --tags npm
