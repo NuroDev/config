@@ -24,7 +24,7 @@ The playbook reads its variables from two places, and `tasks/config.yml` merges 
 A device file sets only what differs from the defaults. Where both set the same variable, lists are joined with duplicates dropped, mappings are merged key by key, and any other device value replaces the default. This example adds one cask to the shared list:
 
 ```yaml
-# config/devices/workbook/homebrew.yml
+# config/devices/macbook/homebrew.yml
 ---
 homebrew_cask_apps:
   - orbstack
@@ -32,7 +32,7 @@ homebrew_cask_apps:
 
 A device cannot remove an entry that the defaults list. An entry that only some devices want belongs in the files of those devices.
 
-The device is the lowercased hostname, so the device `workBook` reads `config/devices/workbook/`. Set `DEVICE` to read another directory, for example `make DEVICE=workbook`. The playbook stops with an error if the device has no directory.
+The device is the lowercased hostname, so the device `MacBook` reads `config/devices/macbook/`. Set `DEVICE` to read another directory, for example `make DEVICE=macbook`. The playbook stops with an error if the device has no directory.
 
 To add a device, create `config/devices/<device>/` and name the files inside however you like. Git does not track an empty directory, so keep a `.gitkeep` file in it until the device has a config file of its own.
 
