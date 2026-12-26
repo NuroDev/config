@@ -100,7 +100,9 @@ Create `config/devices/<device>/` and name the files inside however you like. Gi
 
 ### Dotfiles
 
-The playbook clones the dotfiles to `~/dotfiles` and links each file that `config/defaults/dotfiles.yml` lists. The pull stops with an error if `~/dotfiles` has uncommitted changes to tracked files or local commits that are not on `main`.
+The playbook clones the dotfiles to `~/dotfiles` and links each file that `config/defaults/dotfiles.yml` lists. The pull stops with an error if `~/dotfiles` has uncommitted changes to tracked files or local commits that are not on the branch it pulls.
+
+Every device pulls `main` unless its config sets `dotfiles_repo_version`. `work-macbook` pulls `cloudflare`.
 
 ### Claude Code
 
