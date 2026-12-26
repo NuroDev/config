@@ -24,6 +24,8 @@
       tags:
         - dock
     - role: gantsign.oh-my-zsh
+      environment:
+        GIT_CONFIG_GLOBAL: /dev/null
   tasks:
     - ansible.builtin.import_tasks: tasks/system.yml
     - ansible.builtin.import_tasks: tasks/assets.yml

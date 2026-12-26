@@ -100,6 +100,9 @@ homebrew_installed_packages:
   - watch                         # Re-run a command periodically
   - witr                          # Explain why a process is running
 
+# Skip a cask whose app is already installed outside Homebrew.
+homebrew_cask_accept_external_apps: true
+
 homebrew_cask_apps:
   # Cloud storage
   # - cyberduck                   # Server and cloud storage browser
