@@ -1,6 +1,10 @@
 ---
 configure_dock: true
 
+dock_browser:
+  name: "Safari"
+  path: "/Applications/Safari.app/"
+
 dockitems_remove:
   - "App Store"
   - Contacts
@@ -16,12 +20,11 @@ dockitems_remove:
   - Photos
   - Podcasts
   - Reminders
-  - Safari
   - System Preferences
   - TV
 dockitems_persist:
-  - name: "Dia"
-    path: "/Applications/Dia.app/"
+  - name: "{{ dock_browser.name }}"
+    path: "{{ dock_browser.path }}"
     pos: 1
   - name: "Calendar"
     path: "/Applications/Calendar.app/"

@@ -1,0 +1,7 @@
+---
+dock_browser:
+  name: "Dia"
+  path: "/Applications/Dia.app/"
+
+dockitems_remove:
+  - Safari
