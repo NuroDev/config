@@ -8,12 +8,11 @@ The project uses [Ansible](https://www.ansible.com/) to configure my macOS devic
 
 - [Dia](https://www.diabrowser.com/) is my preferred browser
 - [Raycast](https://www.raycast.com/) instead of Spotlight
-- [Ghostty](https://ghostty.org/) as my terminal
+- [Rex](https://www.superlogical.com/rex) as my terminal
 - zsh with [oh-my-zsh](https://ohmyz.sh/) and its plugins as my shell
 - [Claude Code](https://claude.com/product/claude-code) for AI tooling
 - [Vite+](https://viteplus.dev/) through Homebrew to manage Node.js versions
-- [Yaak](https://yaak.app/) makes API requests
-- [OrbStack](https://orbstack.dev/) runs my local containers
+- [Docker](https://www.docker.com/) runs my local containers
 
 ## Configuration
 
