@@ -34,7 +34,7 @@ If `gh` isn't authenticated yet, add the same key twice at <https://github.com/s
 - Add [Raycast](https://www.raycast.com/) to the list of disabled apps.
 - Add `app.slack.com` to the list of disabled websites.
 
-## Klack
+## Klack (personal MacBook only)
 
 - Enable the setting to start Klack at login.
 - Change the switches to `Cream`.
@@ -60,10 +60,6 @@ Install a [Docker](https://www.docker.com/)-compatible container runtime, then o
 - Open [Visual Studio Code](https://code.visualstudio.com/) and sign in to your account.
 - Enable the `Settings Sync` feature.
 
-## VPN
-
-Open [Wireguard](https://www.wireguard.com/) and import any existing VPN tunnels.
-
 ## Gander (Quick Look)
 
 - Open [Gander](https://ganderfinder.com/) once so macOS registers its Quick Look extension. If the playbook could not install it, select `Get` on its [App Store page](https://apps.apple.com/gb/app/gander-quick-look-preview/id6817038818) first.
@@ -81,6 +77,6 @@ Reorder the menu bar items to match this order, from right to left:
 - Rocket
 - Cleanshot
 - 1Password
-- Klack
+- Klack (personal MacBook only)
 - Docker
 - Hot

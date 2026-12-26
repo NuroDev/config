@@ -2,9 +2,5 @@
 mas_installed_apps:
   - id: 6817038818
     name: "Gander"
-  - id: 6446206067
-    name: "Klack"
-  - id: 1451685025
-    name: "Wireguard"
   - id: 497799835
     name: "Xcode"
