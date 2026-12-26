@@ -54,6 +54,7 @@ homebrew_installed_packages:
   - lazygit                       # Terminal UI for Git
 
   # Infrastructure & cloud
+  - ansible                       # IT automation and configuration management
   # - awscli                      # Official AWS command-line interface
   # - b2-tools                    # Backblaze B2 Cloud Storage CLI
   # - beszel-agent                # Agent for Beszel server monitoring

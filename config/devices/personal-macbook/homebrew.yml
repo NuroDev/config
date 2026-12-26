@@ -13,7 +13,6 @@ homebrew_installed_packages:
   - tangled/tap/tangled           # CLI for Tangled repos, issues, and PRs
 
   # Infrastructure & cloud
-  - ansible                       # IT automation and configuration management
   - ansible-lint                  # Linter for Ansible playbooks
   - opentofu                      # Open source Terraform replacement
 
