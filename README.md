@@ -20,9 +20,11 @@ Run every command from `~/config`.
 | `make drift`    | Lists installed packages that the config does not declare. Removes nothing.                                  |
 | `make install`  | Installs the Ansible roles and collections the playbook needs. Run it again when `requirements.yml` changes. |
 | `make npm`      | Installs or updates Node.js, npm, pnpm, and the global npm packages.                                         |
+| `make packages` | Installs missing Homebrew packages, App Store apps, and Cargo crates. Asks for your macOS password.          |
 | `make prune`    | Lists the same packages as `make drift`, asks, then uninstalls them.                                         |
+| `make system`   | Applies the macOS settings, then restarts the Dock, Finder, Mail, and Terminal.                              |
 
-Everything else has no command of its own and only runs with `make`: Homebrew, App Store apps, Oh My Zsh, macOS settings, the SSH key, Rust, and Touch ID for `sudo`.
+Everything else has no command of its own and only runs with `make`: the Xcode Command Line Tools, Oh My Zsh, the SSH key, and Touch ID for `sudo`.
 
 ### Devices
 
@@ -37,7 +39,9 @@ By default, the device is the lowercased hostname, so a Mac named `Personal-MacB
 | Dotfiles    | `make dotfiles DEVICE=personal-macbook` | `make dotfiles DEVICE=work-macbook` | `make dotfiles DEVICE=darkstar` |
 | Drift       | `make drift DEVICE=personal-macbook`    | `make drift DEVICE=work-macbook`    | `make drift DEVICE=darkstar`    |
 | Node.js     | `make npm DEVICE=personal-macbook`      | `make npm DEVICE=work-macbook`      | `make npm DEVICE=darkstar`      |
+| Packages    | `make packages DEVICE=personal-macbook` | `make packages DEVICE=work-macbook` | `make packages DEVICE=darkstar` |
 | Prune       | `make prune DEVICE=personal-macbook`    | `make prune DEVICE=work-macbook`    | `make prune DEVICE=darkstar`    |
+| System      | `make system DEVICE=personal-macbook`   | `make system DEVICE=work-macbook`   | `make system DEVICE=darkstar`   |
 
 `make install` is the same on every device, so it does not need `DEVICE`.
 

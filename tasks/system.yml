@@ -2,6 +2,8 @@
 - name: Run .osx dotfiles
   command: "{{ osx_script }}"
   changed_when: false
+  tags:
+    - system
 
 - name: Enable natural scrolling
   community.general.osx_defaults:
@@ -9,6 +11,8 @@
     key: com.apple.swipescrolldirection
     type: bool
     value: true
+  tags:
+    - system
 
 - name: Create SSH key
   community.crypto.openssh_keypair:

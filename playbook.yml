@@ -11,6 +11,8 @@
   roles:
     - role: elliotweiser.osx-command-line-tools
     - role: geerlingguy.mac.homebrew
+      tags:
+        - packages
     - role: geerlingguy.dotfiles
       when: configure_dotfiles
       environment:
@@ -19,6 +21,8 @@
         - dotfiles
     - role: geerlingguy.mac.mas
       when: (mas_installed_apps + mas_installed_app_ids) | length > 0
+      tags:
+        - packages
     - role: geerlingguy.mac.dock
       when: configure_dock
       tags:
@@ -32,6 +36,8 @@
       tags:
         - assets
     - ansible.builtin.import_tasks: tasks/extra-packages.yml
+      tags:
+        - packages
     - ansible.builtin.import_tasks: tasks/vite-plus.yml
       tags:
         - npm
