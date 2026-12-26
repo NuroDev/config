@@ -1,0 +1,28 @@
+---
+- name: Ask before removing undeclared npm packages and skill links
+  ansible.builtin.pause:
+    prompt: |-
+      Undeclared npm packages: {{ drift_npm_packages | join(', ') or 'none' }}
+      Undeclared skill links: {{ drift_skills | join(', ') or 'none' }}
+      Type "yes" to remove them
+  register: prune_answer
+  when: (drift_npm_packages + drift_skills) | length > 0
+
+- name: Uninstall undeclared npm packages
+  ansible.builtin.command:
+    argv:
+      - vp
+      - uninstall
+      - -g
+      - "{{ item }}"
+  environment:
+    PATH: "{{ homebrew_prefix }}/bin:{{ ansible_facts['env']['PATH'] }}"
+  loop: "{{ drift_npm_packages }}"
+  when: prune_answer.user_input | default('') == 'yes'
+
+- name: Remove undeclared skill links
+  ansible.builtin.file:
+    path: "{{ claude_skills_dir | expanduser }}/{{ item }}"
+    state: absent
+  loop: "{{ drift_skills }}"
+  when: prune_answer.user_input | default('') == 'yes'

@@ -17,8 +17,10 @@ Run every command from `~/config`.
 | `make assets`   | Clones the private assets repository to `~/assets`. Needs your SSH key on GitHub.                            |
 | `make dock`     | Sets the Dock items and their order, then restarts the Dock.                                                 |
 | `make dotfiles` | Pulls the latest dotfiles and links them into the home folder.                                               |
+| `make drift`    | Lists installed packages that the config does not declare. Removes nothing.                                  |
 | `make install`  | Installs the Ansible roles and collections the playbook needs. Run it again when `requirements.yml` changes. |
 | `make npm`      | Installs or updates Node.js, npm, pnpm, and the global npm packages.                                         |
+| `make prune`    | Lists the same packages as `make drift`, asks, then uninstalls them.                                         |
 
 Everything else has no command of its own and only runs with `make`: Homebrew, App Store apps, Oh My Zsh, macOS settings, the SSH key, Rust, and Touch ID for `sudo`.
 
@@ -33,7 +35,9 @@ By default, the device is the lowercased hostname, so a Mac named `Personal-MacB
 | Assets      | `make assets DEVICE=personal-macbook`   | `make assets DEVICE=work-macbook`   | `make assets DEVICE=darkstar`   |
 | Dock        | `make dock DEVICE=personal-macbook`     | `make dock DEVICE=work-macbook`     | `make dock DEVICE=darkstar`     |
 | Dotfiles    | `make dotfiles DEVICE=personal-macbook` | `make dotfiles DEVICE=work-macbook` | `make dotfiles DEVICE=darkstar` |
+| Drift       | `make drift DEVICE=personal-macbook`    | `make drift DEVICE=work-macbook`    | `make drift DEVICE=darkstar`    |
 | Node.js     | `make npm DEVICE=personal-macbook`      | `make npm DEVICE=work-macbook`      | `make npm DEVICE=darkstar`      |
+| Prune       | `make prune DEVICE=personal-macbook`    | `make prune DEVICE=work-macbook`    | `make prune DEVICE=darkstar`    |
 
 `make install` is the same on every device, so it does not need `DEVICE`.
 
@@ -52,7 +56,7 @@ By default, the device is the lowercased hostname, so a Mac named `Personal-MacB
    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
    ```
 
-3. Install Ansible. Only `personal-macbook` lists `ansible` in its config, so on other devices this manual install is the only one.
+3. Install Ansible, which runs the playbook. The shared config also lists `ansible`, so `make prune` keeps it on every device.
 
    ```zsh
    brew install ansible
@@ -99,6 +103,19 @@ A device cannot remove an entry that the defaults list. An entry that only some 
 ### Add a device
 
 Create `config/devices/<device>/` and name the files inside however you like. Git does not track an empty directory, so keep a `.gitkeep` file in it until the device has a config file of its own.
+
+### Undeclared packages
+
+If the config does not declare a package that is installed, a full `make` run ends with a warning that lists it. `make drift` runs only that check. The check covers Homebrew taps, formulae, and casks, App Store apps, Cargo crates, global npm packages, and Claude Code skills linked from the dotfiles. It does not cover VS Code extensions or Claude Code plugins.
+
+If you remove a line from the config, the package stays installed and the next run lists it as undeclared. Add the package back to the config to keep it, or run `make prune` to uninstall it.
+
+> [!WARNING]
+> Check the device before you run `make prune`. With the wrong `DEVICE`, it offers to remove every package that only your real device declares.
+
+`make prune` asks before it removes anything. Type `yes` to remove the npm packages and skill links. Homebrew then lists everything else, and you press `y` to remove it. If you press `n`, `make` reports an error and Homebrew removes nothing.
+
+`make prune` keeps the settings of the apps it uninstalls. When you press `y`, Homebrew also stops trusting every tap, formula, and cask that the config does not declare. Only formulae and casks that the config lists by full name, such as `tangled/tap/tangled`, stay trusted.
 
 ### Dotfiles
 

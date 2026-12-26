@@ -1,0 +1,104 @@
+---
+- name: Write a Brewfile of the declared packages
+  ansible.builtin.copy:
+    dest: "{{ playbook_dir }}/Brewfile"
+    # `make prune` resets Homebrew's trust store to what this file trusts.
+    # A tap URL would lose that trust where Homebrew rewrote the remote.
+    content: |
+      {% for item in homebrew_taps %}
+      tap "{{ item.name | default(item) }}"
+      {% endfor %}
+      {% for item in homebrew_installed_packages %}
+      {% set name = item.name | default(item) %}
+      brew "{{ name }}"{{ ', trusted: true' if '/' in name }}
+      {% endfor %}
+      {% for item in homebrew_cask_apps %}
+      {% set name = item.name | default(item) %}
+      cask "{{ name }}"{{ ', trusted: true' if '/' in name }}
+      {% endfor %}
+      {% for item in mas_installed_apps %}
+      mas "{{ item.name }}", id: {{ item.id }}
+      {% endfor %}
+      {% for item in rust_crates %}
+      cargo "{{ item.name | default(item) }}"
+      {% endfor %}
+    mode: '0644'
+  changed_when: false
+  check_mode: false
+
+- name: Find undeclared Homebrew, App Store, and Cargo packages
+  ansible.builtin.command:
+    argv:
+      - brew
+      - bundle
+      - cleanup
+      - "--file={{ playbook_dir }}/Brewfile"
+      - --formula
+      - --cask
+      - --tap
+      - --mas
+      - --cargo
+  environment:
+    HOMEBREW_NO_AUTO_UPDATE: "1"
+    PATH: "{{ homebrew_prefix }}/opt/rustup/bin:{{ homebrew_prefix }}/bin:\
+      {{ ansible_facts['env']['PATH'] }}"
+  register: drift_brew
+  changed_when: false
+  check_mode: false
+  # brew exits 1 both when it finds undeclared packages and when it fails.
+  failed_when: drift_brew.rc != 0 and 'Would un' not in drift_brew.stdout
+
+- name: Get installed Vite+ global packages
+  ansible.builtin.command:
+    cmd: vp list -g --json
+  environment:
+    PATH: "{{ homebrew_prefix }}/bin:{{ ansible_facts['env']['PATH'] }}"
+  register: drift_vite_plus
+  changed_when: false
+  check_mode: false
+
+- name: Find skill links into the shared agent config
+  ansible.builtin.command:
+    argv:
+      - find
+      - "{{ claude_skills_dir | expanduser }}"
+      - -maxdepth
+      - "1"
+      - -type
+      - l
+      - -lname
+      - "{{ agents_shared_dir | expanduser }}/skills/*"
+  register: drift_skill_links
+  changed_when: false
+  check_mode: false
+
+- name: Select the undeclared packages and skill links
+  ansible.builtin.set_fact:
+    # Turns each "Would uninstall casks:" block into "casks: one, two" and
+    # drops the other blocks, which cover the cache and the trust store.
+    drift_brew_groups: >-
+      {{ drift_brew.stdout
+      | regex_findall('^Would (un(?:install .+|tap):(?:\n(?!Would |Run `).+)+)',
+      multiline=True)
+      | map('regex_replace', '^uninstall ', '')
+      | map('regex_replace', '^untap', 'taps')
+      | map('regex_replace', ':\n', ': ')
+      | map('regex_replace', '\n', ', ') }}
+    drift_npm_packages: >-
+      {{ drift_vite_plus.stdout | from_json | map(attribute='name')
+      | difference(vite_plus_global_packages | map(attribute='name')) }}
+    drift_skills: >-
+      {{ drift_skill_links.stdout_lines | map('basename')
+      | difference(agent_skills) }}
+
+- name: Warn about undeclared packages
+  ansible.builtin.debug:
+    msg: >-
+      {{ ['Installed, but not declared for ' ~ device ~ ':']
+      + drift_brew_groups
+      + (['npm packages: ' ~ drift_npm_packages | join(', ')]
+      if drift_npm_packages else [])
+      + (['skill links: ' ~ drift_skills | join(', ')]
+      if drift_skills else [])
+      + ['Declare each one in config/, or remove them with `make prune`.'] }}
+  when: (drift_brew_groups + drift_npm_packages + drift_skills) | length > 0

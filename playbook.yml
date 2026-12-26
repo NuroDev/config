@@ -37,3 +37,11 @@
       tags:
         - agents
     - ansible.builtin.import_tasks: tasks/touch-id.yml
+    - ansible.builtin.import_tasks: tasks/drift.yml
+      tags:
+        - drift
+        - prune
+    - ansible.builtin.import_tasks: tasks/prune.yml
+      tags:
+        - never
+        - prune
