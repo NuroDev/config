@@ -9,3 +9,32 @@
       group: wheel
       mode: '0444'
   become: true
+
+# Ansible already has the password from --ask-become-pass, but sudo tries
+# Touch ID first and asks again for every task. `sudo -A` gets its own PAM
+# service without Touch ID, and the default `make` target runs sudo that way.
+- name: Add a password-only PAM service for sudo -A
+  ansible.builtin.copy:
+      dest: /etc/pam.d/sudo_askpass
+      content: |
+          # Password-only auth for sudo -A. Managed by ~/config.
+          auth       required       pam_opendirectory.so
+          account    required       pam_permit.so
+          password   required       pam_deny.so
+          session    required       pam_permit.so
+      owner: root
+      group: wheel
+      mode: '0444'
+  become: true
+
+- name: Use the password-only PAM service for sudo -A
+  ansible.builtin.copy:
+      dest: /etc/sudoers.d/askpass
+      content: |
+          # Managed by ~/config.
+          Defaults pam_askpass_service=sudo_askpass
+      owner: root
+      group: wheel
+      mode: '0440'
+      validate: /usr/sbin/visudo -cf %s
+  become: true
