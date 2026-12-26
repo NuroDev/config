@@ -4,9 +4,6 @@ homebrew_taps: []
   # - oven-sh/bun                   # Source of bun
 
 homebrew_installed_packages:
-  # AI
-  # - ollama                      # Create, run, and share large language models
-
   # Containers & Kubernetes
   # - colima                      # Container runtimes on macOS
   - container                     # Apple's Linux containers in lightweight VMs
