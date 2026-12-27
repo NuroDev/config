@@ -10,6 +10,7 @@ homebrew_installed_packages:
   # Infrastructure & cloud
   - henrygd/beszel/beszel-agent   # Agent for Beszel server monitoring
   - moghtech/komodo/periphery     # Agent for Komodo server management
+  - opentofu                      # Open source Terraform replacement
 
 homebrew_cask_apps:
   # AI
