@@ -4,6 +4,7 @@ agents_shared_dir: "{{ dotfiles_repo_local_destination }}/.config/agents"
 agent_skills:
   - anatomy
   - apple-design
+  - asd-ste100
   - break-ui
   - dimensional-icons
   - emil-design-eng
