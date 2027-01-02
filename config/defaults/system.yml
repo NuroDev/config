@@ -1,2 +1,4 @@
 ---
+finder_remove_old_trash_items: false
+
 osx_script: "~/.osx"

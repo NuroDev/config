@@ -1,4 +1,15 @@
 ---
+# Runs before `.osx`, which restarts Finder so the setting takes effect.
+- name: Remove items from the Trash after 30 days
+  community.general.osx_defaults:
+    domain: com.apple.finder
+    key: FXRemoveOldTrashItems
+    type: bool
+    value: true
+  when: finder_remove_old_trash_items
+  tags:
+    - system
+
 - name: Run .osx dotfiles
   command: "{{ osx_script }}"
   changed_when: false
